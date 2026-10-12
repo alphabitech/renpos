@@ -85,15 +85,15 @@ const CartBar = memo(function CartBar({ count, pending, total, onOpen }) {
     <div className="shrink-0 px-3 pt-2 border-t border-border bg-card" style={SAFE_BOTTOM}>
       <button
         onClick={onOpen}
-        className={`w-full h-14 rounded-2xl px-4 flex items-center gap-3 transition-all active:scale-[0.99] ${
-          empty ? "bg-muted/60 text-muted-foreground" : "bg-blue-600 text-white shadow-lg shadow-blue-600/25"
+        className={`w-full h-14 rounded-xl px-4 flex items-center gap-3 transition-all active:scale-[0.99] ${
+          empty ? "bg-muted/60 text-muted-foreground" : "bg-primary text-primary-foreground shadow-lg"
         }`}
       >
         {/* remounts on every change so the badge pops */}
         <span key={`${count}-${total}`} className="relative animate-scale-in">
           <ShoppingBag size={22} />
           {!empty && (
-            <span className="absolute -top-2 -right-2.5 min-w-[18px] h-[18px] px-1 rounded-full bg-white text-blue-700 text-[10px] font-bold flex items-center justify-center">
+            <span className="absolute -top-2 -right-2.5 min-w-[18px] h-[18px] px-1 rounded-full bg-primary-foreground text-primary text-[10px] font-bold flex items-center justify-center">
               {count}
             </span>
           )}
@@ -399,7 +399,7 @@ export function MobileOrder({
                 <button
                   onClick={om.sendOrder}
                   disabled={!hasOrder || om.pendingCount === 0}
-                  className="h-13 min-h-[52px] rounded-2xl flex items-center justify-center gap-2 font-semibold bg-emerald-600 text-white active:bg-emerald-700 disabled:bg-muted disabled:text-muted-foreground"
+                  className="h-13 min-h-[52px] rounded-xl flex items-center justify-center gap-2 font-semibold bg-emerald-600 text-white active:bg-emerald-700 disabled:bg-muted disabled:text-muted-foreground"
                 >
                   <Send size={18} />
                   {__("Send")}
@@ -411,7 +411,7 @@ export function MobileOrder({
               <button
                 onClick={onPay}
                 disabled={!hasItems}
-                className="min-h-[52px] rounded-2xl flex items-center justify-center gap-2 font-semibold bg-blue-600 text-white active:bg-blue-700 disabled:bg-muted disabled:text-muted-foreground"
+                className="min-h-[52px] rounded-xl flex items-center justify-center gap-2 font-semibold bg-primary text-primary-foreground active:bg-primary/80 disabled:bg-muted disabled:text-muted-foreground"
               >
                 <CreditCard size={18} />
                 {__("Pay")}

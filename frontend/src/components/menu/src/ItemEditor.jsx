@@ -41,12 +41,12 @@ function Field({ label, hint, children, className = "" }) {
   );
 }
 
-const input = "w-full h-10 px-3 rounded-lg bg-background border border-border text-sm outline-none focus:border-blue-500";
+const input = "w-full h-10 px-3 rounded-lg bg-background border border-border text-sm outline-none focus:border-primary";
 
 function Toggle({ checked, onChange, label, hint }) {
   return (
     <button type="button" onClick={() => onChange(!checked)} className="w-full flex items-start gap-3 text-left py-1.5">
-      <span className={`mt-0.5 shrink-0 w-9 h-5 rounded-full relative transition-colors ${checked ? "bg-blue-600" : "bg-muted"}`}>
+      <span className={`mt-0.5 shrink-0 w-9 h-5 rounded-full relative transition-colors ${checked ? "bg-primary" : "bg-muted"}`}>
         <span className={`absolute top-0.5 w-4 h-4 rounded-full bg-white transition-all ${checked ? "left-[18px]" : "left-0.5"}`} />
       </span>
       <span className="min-w-0">
@@ -59,7 +59,7 @@ function Toggle({ checked, onChange, label, hint }) {
 
 function NumberInput({ value, onChange, integer = false, placeholder, className = "", small = false }) {
   const base = small
-    ? "h-8 px-2 rounded-lg bg-background border border-border text-sm outline-none focus:border-blue-500"
+    ? "h-8 px-2 rounded-lg bg-background border border-border text-sm outline-none focus:border-primary"
     : input;
   return (
     <input
@@ -89,7 +89,7 @@ function ItemPicker({ onPick, onClose, method = "search_items", placeholder }) {
     return () => { alive = false; clearTimeout(t); };
   }, [txt, method]);
   return (
-    <div className="rounded-xl border border-blue-500/50 bg-background p-2 space-y-2">
+    <div className="rounded-xl border border-primary/50 bg-background p-2 space-y-2">
       <div className="relative">
         <Search size={15} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
         <input autoFocus value={txt} onChange={(e) => setTxt(e.target.value)} placeholder={placeholder || __("Search items or ingredients")}
@@ -146,7 +146,7 @@ function OptionRow({ o, fromComponents, onChange, onRemove, onMove }) {
           <div className="flex rounded-lg border border-border overflow-hidden shrink-0 text-xs font-semibold">
             {["Included", "Optional"].map((r) => (
               <button key={r} type="button" onClick={() => onChange({ role: r })}
-                className={`px-2.5 h-9 ${o.role === r ? "bg-blue-600 text-white" : "text-muted-foreground hover:bg-muted"}`}>
+                className={`px-2.5 h-9 ${o.role === r ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted"}`}>
                 {r === "Included" ? __("Included") : __("Extra")}
               </button>
             ))}
@@ -467,7 +467,7 @@ export function ItemEditor({ itemCode, menu, onClose, onSaved }) {
         <div className="shrink-0 flex gap-1 px-5 pt-2 border-b border-border">
           {tabs.map(([k, label]) => (
             <button key={k} onClick={() => setTab(k)}
-              className={`px-3 py-2 text-sm font-semibold border-b-2 -mb-px ${tab === k ? "border-blue-500 text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}>
+              className={`px-3 py-2 text-sm font-semibold border-b-2 -mb-px ${tab === k ? "border-primary text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}>
               {label}
             </button>
           ))}
@@ -521,7 +521,7 @@ export function ItemEditor({ itemCode, menu, onClose, onSaved }) {
 
               <Field label={__("Description")}>
                 <textarea value={data.description} onChange={(e) => set({ description: e.target.value })} rows={3}
-                  className="w-full px-3 py-2 rounded-lg bg-background border border-border text-sm outline-none focus:border-blue-500 resize-none" />
+                  className="w-full px-3 py-2 rounded-lg bg-background border border-border text-sm outline-none focus:border-primary resize-none" />
               </Field>
 
               {lookups?.tags?.length > 0 && (
@@ -533,7 +533,7 @@ export function ItemEditor({ itemCode, menu, onClose, onSaved }) {
                         <button key={t.name} type="button"
                           onClick={() => set({ tags: on ? data.tags.filter((x) => x !== t.name) : [...data.tags, t.name] })}
                           style={on ? { borderColor: t.color, color: t.color } : undefined}
-                          className={`px-2.5 py-1 rounded-full border text-xs font-semibold ${on ? "bg-white/5" : "border-border text-muted-foreground hover:text-foreground"}`}>
+                          className={`px-2.5 py-1 rounded-full border text-xs font-semibold ${on ? "bg-muted/50" : "border-border text-muted-foreground hover:text-foreground"}`}>
                           {__(t.name)}
                         </button>
                       );
@@ -561,7 +561,7 @@ export function ItemEditor({ itemCode, menu, onClose, onSaved }) {
                       {__("Sizes (Small, Medium, Large…) are ERPNext variants: each one is its own item with its own price, stock and recipe. The waiter picks the size; the options are shared.")}
                     </p>
                     <button type="button" onClick={startSizes}
-                      className="h-10 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold inline-flex items-center gap-2">
+                      className="h-10 px-4 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-semibold inline-flex items-center gap-2">
                       <Plus size={16} /> {__("Add sizes")}
                     </button>
                   </div>
@@ -716,7 +716,7 @@ export function ItemEditor({ itemCode, menu, onClose, onSaved }) {
             </button>
             <button onClick={onClose} className="h-11 px-4 rounded-xl bg-muted text-sm font-semibold ml-auto">{__("Cancel")}</button>
             <button onClick={save} disabled={saving || !data?.item_name?.trim() || !data?.item_group}
-              className="h-11 px-6 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold disabled:opacity-40 flex items-center gap-2">
+              className="h-11 px-6 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-bold disabled:opacity-40 flex items-center gap-2">
               {saving && <Loader2 size={16} className="animate-spin" />} {isNew ? __("Create") : __("Save")}
             </button>
           </div>
@@ -736,7 +736,7 @@ export function ItemEditor({ itemCode, menu, onClose, onSaved }) {
                 {picked.texts.length > 0 && <div className="text-sm text-muted-foreground">{picked.texts.join(", ")}</div>}
                 <div className="flex gap-2 pt-2">
                   <button onClick={() => setPicked(null)} className="flex-1 h-10 rounded-xl bg-muted text-sm font-semibold">{__("Try again")}</button>
-                  <button onClick={() => setPreview(null)} className="flex-1 h-10 rounded-xl bg-blue-600 text-white text-sm font-semibold">{__("Done")}</button>
+                  <button onClick={() => setPreview(null)} className="flex-1 h-10 rounded-xl bg-primary text-primary-foreground text-sm font-semibold">{__("Done")}</button>
                 </div>
               </div>
             </div>

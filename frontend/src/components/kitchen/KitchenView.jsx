@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from "react";
-import { Loader2, RotateCw, Clock, ChefHat, StickyNote, History, Undo2, Ban, Bell, BellOff, Truck, Hourglass } from "lucide-react";
+import { Loader2, RotateCw, Clock, ChefHat, StickyNote, History, Undo2, Ban, Bell, BellOff, Truck, Hourglass, CircleHelp } from "lucide-react";
 import Modal from "@c/ui/Modal";
+import HelpDialog from "@c/ui/HelpDialog";
 import { CLIENT_ID } from "@c/order/api";
 
 /**
@@ -96,11 +97,50 @@ function askDriver(station) {
   });
 }
 
+/** The station's flow as a strip: lines waiting at each step (tap to show only those), then what left it lately. */
+function StepsStrip({ steps, counts, done, outMinutes, active, onPick, onOut }) {
+  if (!steps?.length) return null;
+  const last = steps.length - 1;
+  return (
+    <div className="flex items-center gap-1.5 shrink-0">
+      {steps.map((s, idx) => {
+        const isOut = idx === last;
+        const n = isOut ? done : counts[s.status] || 0;
+        const on = !isOut && active === s.status;
+        const c = s.color;
+        return (
+          <span key={s.status} className="flex items-center gap-1.5">
+            {idx > 0 && <span className="w-3 h-px bg-border" />}
+            <button
+              onClick={() => (isOut ? onOut() : onPick(on ? null : s.status))}
+              title={isOut ? __("Moved to {0} in the last {1} minutes", [s.message, outMinutes]) : __("Show only {0}", [s.message])}
+              className={`px-2.5 py-1 rounded-full border text-xs font-semibold tabular-nums transition-colors whitespace-nowrap ${
+                isOut || (n === 0 && !on) ? "border-border text-muted-foreground" : ""}`}
+              style={{
+                fontSize: 12.5, lineHeight: "18px",
+                // the step's color, mixed with the text color so it reads on light and dark;
+                // an empty step stays neutral (readable, not dimmed)
+                ...(!isOut && c && (n > 0 || on) ? {
+                  color: `color-mix(in srgb, ${c} 70%, var(--foreground))`, borderColor: `color-mix(in srgb, ${c} 55%, transparent)`,
+                  background: on ? `color-mix(in srgb, ${c} 25%, transparent)` : `color-mix(in srgb, ${c} 10%, transparent)`,
+                  boxShadow: on ? `0 0 0 1px ${c}` : undefined,
+                } : on ? { background: "var(--muted)" } : {}),
+              }}
+            >
+              {s.message} {n}
+            </button>
+          </span>
+        );
+      })}
+    </div>
+  );
+}
+
 function StatusBadge({ status, message, color }) {
   return (
     <span
       className="text-[11px] font-semibold px-2 py-0.5 rounded-full border"
-      style={color ? { color, borderColor: color } : undefined}
+      style={color ? { color: `color-mix(in srgb, ${color} 70%, var(--foreground))`, borderColor: `color-mix(in srgb, ${color} 55%, transparent)` } : undefined}
     >
       {message || status}
     </span>
@@ -114,6 +154,8 @@ export function KitchenView({ open, onClose, station }) {
   const [now, setNow] = useState(() => Date.now());
   const timer = useRef(null);
   const [recall, setRecall] = useState(null); // null = closed, [] = list
+  const [help, setHelp] = useState(false);
+  const [step, setStep] = useState(null); // show only lines at this status
   const [sound, setSound] = useState(true);
   const known = useRef(null); // ticket keys already seen
 
@@ -198,16 +240,30 @@ export function KitchenView({ open, onClose, station }) {
   if (!open) return null;
 
   const grouped = !!queue?.station?.group_items_by_order;
-  const tickets = queue?.tickets || [];
+  const whole = !!queue?.station?.whole_order;
+  const allTickets = queue?.tickets || [];
+  // lines per status (whole-order dispatch: orders per status)
+  const counts = {};
+  for (const t of allTickets) {
+    if (whole) counts[t.status] = (counts[t.status] || 0) + 1;
+    else for (const i of t.items) counts[i.status] = (counts[i.status] || 0) + 1;
+  }
+  const tickets = !step ? allTickets : whole
+    ? allTickets.filter((t) => t.status === step)
+    : allTickets.map((t) => ({ ...t, items: t.items.filter((i) => i.status === step) })).filter((t) => t.items.length);
   const voids = queue?.voids || [];
 
   const title = (
-    <div className="flex items-center gap-2 min-w-0">
+    <div className="flex items-center gap-2 min-w-0 w-full">
       <ChefHat size={20} className="shrink-0" />
       <span className="truncate">{station.description || station.name}</span>
-      <span className="text-sm font-normal text-muted-foreground">
-        · {tickets.length} {__("orders")}
+      <span className="text-sm font-normal text-muted-foreground whitespace-nowrap">
+        · {allTickets.length} {__("orders")}
       </span>
+      <div className="ml-auto pl-4 overflow-x-auto scrollbar-none">
+        <StepsStrip steps={queue?.steps} counts={counts} done={queue?.done_recent || 0} outMinutes={queue?.out_minutes}
+          active={step} onPick={setStep} onOut={() => (recall ? setRecall(null) : loadRecall())} />
+      </div>
     </div>
   );
 
@@ -216,18 +272,23 @@ export function KitchenView({ open, onClose, station }) {
       open={open}
       onClose={onClose}
       size="full"
+      closeOnEsc={!help}
       title={title}
       headerActions={(
         <div className="flex items-center gap-1">
-          <button onClick={() => setSound((v) => !v)} className="p-1.5 rounded-lg hover:bg-white/10"
+          <button onClick={() => setSound((v) => !v)} className="p-1.5 rounded-lg hover:bg-accent"
             title={sound ? __("Mute new-ticket sound") : __("Sound on new tickets")}>
             {sound ? <Bell size={18} /> : <BellOff size={18} />}
           </button>
           <button onClick={() => (recall ? setRecall(null) : loadRecall())}
-            className={`p-1.5 rounded-lg hover:bg-white/10 ${recall ? "bg-white/10" : ""}`} title={__("Recall")}>
+            className={`p-1.5 rounded-lg hover:bg-accent ${recall ? "bg-accent" : ""}`} title={__("Recall")}>
             <History size={18} />
           </button>
-          <button onClick={refresh} className="p-1.5 rounded-lg hover:bg-white/10" title={__("Refresh")}>
+          <button onClick={() => setHelp(true)}
+            className="p-1.5 rounded-lg hover:bg-accent" title={__("Help")}>
+            <CircleHelp size={18} />
+          </button>
+          <button onClick={refresh} className="p-1.5 rounded-lg hover:bg-accent" title={__("Refresh")}>
             <RotateCw size={18} />
           </button>
         </div>
@@ -286,7 +347,13 @@ export function KitchenView({ open, onClose, station }) {
           </ul>
         </section>
       )}
-      {queue && tickets.length === 0 && (
+      {queue && step && tickets.length === 0 && allTickets.length > 0 && (
+        <div className="flex flex-col items-center justify-center gap-3 py-24 text-muted-foreground">
+          <p>{__("Nothing at this step.")}</p>
+          <button onClick={() => setStep(null)} className="px-3 py-1.5 rounded-lg border border-border hover:bg-muted">{__("Show all")}</button>
+        </div>
+      )}
+      {queue && allTickets.length === 0 && (
         <div className="flex flex-col items-center justify-center gap-3 py-24 text-muted-foreground">
           <ChefHat size={40} />
           <p>{__("Nothing pending. New orders appear here when they're sent.")}</p>
@@ -372,7 +439,7 @@ export function KitchenView({ open, onClose, station }) {
                 <button
                   onClick={() => advance(t.key, { ticket: t.key }, t.status, !!t.ask_driver)}
                   disabled={!!busy[t.key]}
-                  className="m-2 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold flex items-center justify-center gap-2"
+                  className="m-2 py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-bold flex items-center justify-center gap-2"
                 >
                   {busy[t.key] ? <Loader2 size={16} className="animate-spin" /> : t.ask_driver ? <Truck size={16} /> : null}
                   {t.action || t.next_status}
@@ -382,6 +449,7 @@ export function KitchenView({ open, onClose, station }) {
           );
         })}
       </div>
+      {help && <HelpDialog onClose={() => setHelp(false)} slug="kitchen-screen" />}
     </Modal>
   );
 }

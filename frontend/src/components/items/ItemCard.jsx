@@ -102,7 +102,7 @@ function TileView({ item, qty, onClick, colors, isAvailable, inMenu, menuMode, r
       <TagChips tags={item.tags} />
       {isAvailable ? (
         <span className={`text-[11px] font-medium tabular-nums mt-auto pt-1 ${
-          hasQty ? "text-emerald-400/60" : "text-muted-foreground"
+          hasQty ? "text-emerald-400" : "text-muted-foreground"
         }`}>
           {item.price_list_rate > 0 ? `${item.has_variants ? __("from") + " " : ""}${formatCurrency(item.price_list_rate)}` : ""}
         </span>

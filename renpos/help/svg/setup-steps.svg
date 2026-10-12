@@ -1,0 +1,32 @@
+<svg viewBox="0 0 760 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Setup steps">
+  <path d="M50 50 H710" class="line"/>
+  <g>
+    <circle cx="50" cy="50" r="20" class="blue"/><text x="45" y="55" class="b t-blue">1</text>
+    <text x="50" y="92" class="sm" text-anchor="middle">Restaurant</text>
+  </g>
+  <g>
+    <circle cx="160" cy="50" r="20" class="green"/><text x="155" y="55" class="b t-green">2</text>
+    <text x="160" y="92" class="sm" text-anchor="middle">POS Profile</text>
+  </g>
+  <g>
+    <circle cx="270" cy="50" r="20" class="purple"/><text x="265" y="55" class="b t-purple">3</text>
+    <text x="270" y="92" class="sm" text-anchor="middle">Staff and roles</text>
+  </g>
+  <g>
+    <circle cx="380" cy="50" r="20" class="blue"/><text x="375" y="55" class="b t-blue">4</text>
+    <text x="380" y="92" class="sm" text-anchor="middle">Floor plan</text>
+  </g>
+  <g>
+    <circle cx="490" cy="50" r="20" class="orange"/><text x="485" y="55" class="b t-orange">5</text>
+    <text x="490" y="92" class="sm" text-anchor="middle">Production</text>
+    <text x="490" y="108" class="sm" text-anchor="middle">centers</text>
+  </g>
+  <g>
+    <circle cx="600" cy="50" r="20" class="box"/><text x="595" y="55" class="b">6</text>
+    <text x="600" y="92" class="sm" text-anchor="middle">Menu</text>
+  </g>
+  <g>
+    <circle cx="710" cy="50" r="20" class="box"/><text x="705" y="55" class="b">7</text>
+    <text x="710" y="92" class="sm" text-anchor="middle">Printers</text>
+  </g>
+</svg>

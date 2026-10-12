@@ -135,7 +135,7 @@ export function DeliveryDialog({ open, onClose }) {
       )}
       <button onClick={onClose} className="h-10 px-4 rounded-lg border border-border hover:bg-muted">{__("Cancel")}</button>
       <button onClick={create} disabled={!canCreate}
-        className="h-10 px-5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-semibold flex items-center gap-2 disabled:opacity-40">
+        className="h-10 px-5 rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground font-semibold flex items-center gap-2 disabled:opacity-40">
         {creating ? <Loader2 size={16} className="animate-spin" /> : <Truck size={16} />}
         {__("Create delivery order")}
       </button>

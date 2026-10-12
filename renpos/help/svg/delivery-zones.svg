@@ -1,0 +1,28 @@
+<svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Delivery zones pick the branch">
+  <defs><marker id="dz-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="arrow"/></marker></defs>
+  <rect x="10" y="90" width="150" height="70" rx="10" class="box"/>
+  <text x="26" y="116" class="b">Phone call</text>
+  <text x="26" y="136" class="sm">ZIP code 02128</text>
+  <text x="26" y="152" class="sm muted">or the online page</text>
+  <path d="M160 125 L214 125" class="line" marker-end="url(#dz-a)"/>
+  <rect x="218" y="20" width="250" height="210" rx="12" class="soft"/>
+  <text x="234" y="44" class="b">Delivery zones</text>
+  <rect x="234" y="58" width="218" height="72" rx="8" class="green"/>
+  <text x="248" y="80" class="sm b">Downtown · Eastie</text>
+  <text x="248" y="98" class="sm">02128 · fee $3 · min $15</text>
+  <text x="248" y="116" class="sm muted">exact ZIP: chosen first</text>
+  <rect x="234" y="140" width="218" height="72" rx="8" class="box"/>
+  <text x="248" y="162" class="sm b">Uptown · Boston</text>
+  <text x="248" y="180" class="sm">021* · fee $5 · 30 min</text>
+  <text x="248" y="198" class="sm muted">prefix: any ZIP 021…</text>
+  <path d="M468 94 L520 94" class="line" marker-end="url(#dz-a)"/>
+  <path d="M468 176 L520 176" class="dash" marker-end="url(#dz-a)"/>
+  <rect x="524" y="58" width="226" height="72" rx="10" class="blue"/>
+  <text x="540" y="82" class="b t-blue">Order at Downtown</text>
+  <text x="540" y="102" class="sm">on its Delivery table, with</text>
+  <text x="540" y="120" class="sm">fee, minimum and ETA</text>
+  <rect x="524" y="140" width="226" height="72" rx="10" class="box"/>
+  <text x="540" y="164" class="b">Or another branch</text>
+  <text x="540" y="184" class="sm">the agent can pick it;</text>
+  <text x="540" y="202" class="sm">out of its zones: no fee</text>
+</svg>

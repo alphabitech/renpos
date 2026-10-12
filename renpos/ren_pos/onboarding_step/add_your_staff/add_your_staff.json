@@ -1,0 +1,21 @@
+{
+ "action": "Create Entry",
+ "action_label": "Add Staff",
+ "creation": "2026-10-08 21:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Onboarding Step",
+ "idx": 1,
+ "is_complete": 0,
+ "is_single": 0,
+ "is_skipped": 0,
+ "modified_by": "Administrator",
+ "name": "Add Your Staff",
+ "owner": "Administrator",
+ "show_form_tour": 0,
+ "show_full_form": 1,
+ "title": "Add Your Staff",
+ "validate_action": 0,
+ "reference_document": "Ren Staff",
+ "description": "Add every person who works at the restaurant with their **role** (Server, Cashier, Host, Kitchen, Manager\u2026) and what they work: floors, rooms, tables and production centers. They also need the user role **Restaurant User**.\n\n[Guide: Staff and roles](/desk/ren-help/staff-and-roles)",
+ "modified": "2026-10-08 21:00:00.000000"
+}

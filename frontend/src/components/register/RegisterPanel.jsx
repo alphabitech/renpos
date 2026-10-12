@@ -178,7 +178,7 @@ export function RegisterPanel({ posProfile, onClose, onChanged }) {
                 <Lock size={18} /> {__("Close {0}'s shift", [o.user_name || o.user])}
               </button>
             ) : (
-              <button onClick={onClose} className={`${primary} bg-blue-600`}>{__("OK")}</button>
+              <button onClick={onClose} className={`${primary} bg-primary`}>{__("OK")}</button>
             )}
           </>
         )}
@@ -201,7 +201,7 @@ export function RegisterPanel({ posProfile, onClose, onChanged }) {
           ))}
         </div>
         {footer(
-          <button disabled={busy} onClick={doOpen} className={`${primary} bg-blue-600 active:bg-blue-700`}>
+          <button disabled={busy} onClick={doOpen} className={`${primary} bg-primary active:bg-primary/80`}>
             {busy ? <Loader2 size={18} className="animate-spin" /> : <Unlock size={18} />} {__("Open register")}
           </button>
         )}
@@ -222,11 +222,11 @@ export function RegisterPanel({ posProfile, onClose, onChanged }) {
         </div>
         {footer(result.reopen ? (
           <button onClick={() => { setResult(null); setView("status"); setAmounts({}); setState(null); load(); }}
-            className={`${primary} bg-blue-600`}>
+            className={`${primary} bg-primary`}>
             <Unlock size={18} /> {__("Open your register")}
           </button>
         ) : (
-          <button onClick={onClose} className={`${primary} bg-blue-600`}>{__("Done")}</button>
+          <button onClick={onClose} className={`${primary} bg-primary`}>{__("Done")}</button>
         ))}
       </>
     );

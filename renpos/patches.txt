@@ -20,3 +20,4 @@ renpos.patches.v2_0.delivery_zones
 renpos.patches.v2_0.dispatch
 renpos.patches.v2_0.staff_by_restaurant
 renpos.patches.v2_0.kitchen_role_and_stations
+renpos.patches.v2_0.booking_table_description

@@ -1,0 +1,33 @@
+<svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The kitchen screen">
+  <rect x="10" y="10" width="740" height="280" rx="12" class="box"/>
+  <rect x="10" y="10" width="740" height="40" rx="12" class="soft"/>
+  <text x="26" y="35" class="b">Kitchen</text><text x="96" y="35" class="sm muted">· 3 orders</text>
+  <text x="560" y="35" class="sm">🔔  Recall  ⟳  ✕</text>
+  <!-- ticket 1 -->
+  <rect x="26" y="64" width="220" height="210" rx="10" class="orange"/>
+  <text x="40" y="88" class="b">T-2 · #00023</text><text x="196" y="88" class="sm b t-orange">12′</text>
+  <text x="40" y="106" class="sm muted">Main · 4 guests · Ana</text>
+  <text x="40" y="134" class="sm b">2 × Wings</text>
+  <text x="40" y="156" class="sm b">1 × Burger</text>
+  <text x="52" y="174" class="sm t-blue">NO Tomato · Medium</text>
+  <text x="40" y="196" class="sm muted">Processing</text>
+  <rect x="40" y="220" width="192" height="40" rx="8" class="box"/>
+  <text x="100" y="245" class="b">Complete</text>
+  <!-- ticket 2 -->
+  <rect x="270" y="64" width="220" height="210" rx="10" class="box"/>
+  <text x="284" y="88" class="b">T-5 · #00024</text><text x="446" y="88" class="sm muted">3′</text>
+  <text x="284" y="106" class="sm muted">Terrace · Round 2</text>
+  <text x="284" y="134" class="sm b">1 × Caesar</text>
+  <text x="284" y="156" class="sm b">1 × Fries Large</text>
+  <text x="284" y="196" class="sm muted">Waiting</text>
+  <rect x="284" y="220" width="192" height="40" rx="8" class="blue"/>
+  <text x="358" y="245" class="b t-blue">Start</text>
+  <!-- voided -->
+  <rect x="514" y="64" width="220" height="104" rx="10" class="red"/>
+  <text x="528" y="88" class="b t-red">Voided — stop preparing</text>
+  <text x="528" y="112" class="sm">1 × Burger · T-9</text>
+  <text x="528" y="132" class="sm muted">Kitchen error · Marta</text>
+  <text x="514" y="196" class="sm muted">The button shows the action of the</text>
+  <text x="514" y="214" class="sm muted">next status: Start → Processing,</text>
+  <text x="514" y="232" class="sm muted">Complete → Completed.</text>
+</svg>

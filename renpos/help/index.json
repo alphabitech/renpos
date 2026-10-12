@@ -1,0 +1,6 @@
+[
+ {"title": "Getting started", "pages": ["overview", "setup-checklist"]},
+ {"title": "Set up the restaurant", "pages": ["restaurant", "staff-and-roles", "pos-profile", "floor-plan", "stations", "order-statuses", "menus-and-items", "options-and-combos", "recipes", "printers", "card-payments", "delivery", "online-ordering", "reservations-setup"]},
+ {"title": "Daily work", "pages": ["taking-orders", "paying", "cash-register", "kitchen-screen", "dispatch", "host-stand", "manager-tasks"]},
+ {"title": "Reference", "pages": ["permissions", "troubleshooting"]}
+]

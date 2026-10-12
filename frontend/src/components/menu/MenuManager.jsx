@@ -124,7 +124,7 @@ function Menu({ company = frappe.defaults.get_user_default("company"), className
               <button
                 onClick={handleCreateMenu}
                 disabled={!newMenuName.trim()}
-                className="flex-1 text-[11px] font-medium py-1 rounded-md bg-emerald-600 text-white
+                className="flex-1 text-[11px] font-medium py-1 rounded-lg bg-emerald-600 text-white
                            hover:bg-emerald-500 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
               >
                 {__("Create")}
@@ -171,14 +171,14 @@ function Menu({ company = frappe.defaults.get_user_default("company"), className
         {mm.totalPages > 1 && (
           <div className="px-3 py-2 border-t border-border flex items-center justify-between">
             <button onClick={mm.prevPage} disabled={!mm.hasPrevPage}
-              className="p-1 rounded hover:bg-muted disabled:opacity-30 transition-colors">
+              className="p-1 rounded-lg hover:bg-muted disabled:opacity-30 transition-colors">
               <ChevronLeft size={14} />
             </button>
             <span className="text-[10px] text-muted-foreground tabular-nums">
               {mm.listPage + 1} / {mm.totalPages}
             </span>
             <button onClick={mm.nextPage} disabled={!mm.hasNextPage}
-              className="p-1 rounded hover:bg-muted disabled:opacity-30 transition-colors">
+              className="p-1 rounded-lg hover:bg-muted disabled:opacity-30 transition-colors">
               <ChevronRight size={14} />
             </button>
           </div>
@@ -206,7 +206,7 @@ function Menu({ company = frappe.defaults.get_user_default("company"), className
               )}
               <button
                 onClick={() => setEditing({ code: null })}
-                className="ml-auto flex items-center gap-1.5 h-9 px-3 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold"
+                className="ml-auto flex items-center gap-1.5 h-9 px-3 rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-semibold"
               >
                 <Plus size={15} /> {__("New item")}
               </button>

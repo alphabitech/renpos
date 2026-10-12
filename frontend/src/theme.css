@@ -1,49 +1,52 @@
-/* ── Add these to your existing :root (light theme) ── */
+/*
+ * Ren POS theme: surfaces, borders, text and radii come from the Frappe
+ * theme (aliases of Desk CSS variables, so the POS sits naturally in the
+ * Desk in light and dark: Frappe switches them with [data-theme] on <html>);
+ * the brand color (Ren lilac, the same as Loopar's primary, and the logo's)
+ * is the module's own: primary actions, selection and focus.
+ *
+ * Frappe (Bootstrap) already uses --primary and --secondary for the Desk:
+ * those two are --ren-primary / --ren-secondary here so the Desk keeps its own.
+ *
+ * Radii (Tailwind classes, mapped in index.css):
+ *   rounded-sm  4px   --border-radius-tiny   small chips
+ *   rounded-md  8px   --border-radius        (same as lg)
+ *   rounded-lg  8px   --border-radius        buttons, inputs, tabs  (Frappe .btn)
+ *   rounded-xl  12px  --border-radius-lg     cards and tiles
+ *   rounded-2xl 16px  --border-radius-xl     dialogs and sheets
+ *   rounded-full                             avatars, dots, count badges
+ */
 :root {
-  --radius: 0.5rem;
-  --foreground: #171717;
-  --color-foreground: #fafafa;
+  --radius: var(--border-radius, 8px);
 
-  /* Add these if missing */
-  --background: #ffffff;
-  --card: #f8f8f8;
-  --card-foreground: #171717;
-  --popover: #ffffff;
-  --popover-foreground: #171717;
-  --primary: oklch(0.55 0.2 220);
+  --background: var(--bg-color);
+  --foreground: var(--text-color);
+  --card: var(--card-bg);
+  --card-foreground: var(--text-color);
+  --popover: var(--popover-bg, var(--bg-color));
+  --popover-foreground: var(--text-color);
+
+  /* brand: Ren lilac (hsl 270.4 83.8% 59.7%, Loopar's primary; the logo's color) */
+  --ren-brand: #9942ee;
+  --ren-primary: #9942ee;
   --primary-foreground: #ffffff;
-  --secondary: #f0f0f0;
-  --secondary-foreground: #171717;
-  --muted: #f0f0f0;
-  --muted-foreground: #737373;
-  --accent: #f0f0f0;
-  --accent-foreground: #171717;
-  --destructive: oklch(0.55 0.2 25);
+  --ren-secondary: var(--btn-default-bg);
+  --secondary-foreground: var(--text-color);
+
+  --muted: var(--subtle-fg);
+  --muted-foreground: var(--text-muted);
+  --accent: var(--fg-hover-color);
+  --accent-foreground: var(--text-color);
+
+  --destructive: var(--red-500);
   --destructive-foreground: #ffffff;
-  --border: #e5e5e5;
-  --input: #e5e5e5;
-  --ring: oklch(0.55 0.2 220);
+
+  --border: var(--border-color);
+  --input: var(--border-color);
+  --ring: var(--ren-primary);
 }
 
-/* ── Your existing dark theme (no changes needed) ── */
-[data-theme="dark"] {
-  --background: #171717;
-  --foreground: #fafafa;
-  --card: #1c1c1c;
-  --card-foreground: #fafafa;
-  --popover: #171717;
-  --popover-foreground: #fafafa;
-  --primary: oklch(0.65 0.2 220);
-  --primary-foreground: #ffffff;
-  --secondary: #262626;
-  --secondary-foreground: #fafafa;
-  --muted: #262626;
-  --muted-foreground: #a3a3a3;
-  --accent: #262626;
-  --accent-foreground: #fafafa;
-  --destructive: oklch(0.55 0.2 25);
-  --destructive-foreground: #ffffff;
-  --border: #2e2e2e;
-  --input: #2e2e2e;
-  --ring: oklch(0.65 0.2 220);
+:root[data-theme="dark"] {
+  /* a touch lighter on dark: readable as text, still white on it */
+  --ren-primary: #a456f0;
 }

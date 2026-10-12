@@ -157,7 +157,7 @@ export const OrderTab = memo(function OrderTab({
                 ? "bg-orange-500 text-white shadow-orange-500/30"
                 : selected
                   ? "bg-amber-500 text-black shadow-amber-500/30"
-                  : "bg-zinc-600 text-white"
+                  : "bg-muted-foreground text-background"
             }`}
           >
             {itemCount}
@@ -176,7 +176,7 @@ export const OrderTab = memo(function OrderTab({
               ${menuOpen ? "opacity-100" : "opacity-0 group-hover:opacity-100"}
               ${selected
                 ? "text-amber-400/60 hover:text-amber-400 hover:bg-amber-500/10"
-                : "text-muted-foreground/40 hover:text-muted-foreground hover:bg-white/5"}
+                : "text-muted-foreground/40 hover:text-muted-foreground hover:bg-muted/50"}
             `}
           >
             <MoreVertical size={11} />

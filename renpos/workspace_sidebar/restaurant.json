@@ -25,12 +25,25 @@
    "icon": "store",
    "indent": 0,
    "keep_closed": 0,
-   "label": "Restaurant POS",
+   "label": "Ren POS",
    "link_to": "ren-pos",
    "link_type": "Page",
    "show_arrow": 0,
    "type": "Link",
    "idx": 2
+  },
+  {
+   "child": 0,
+   "collapsible": 1,
+   "icon": "circle-help",
+   "indent": 0,
+   "keep_closed": 0,
+   "label": "Help",
+   "link_to": "ren-help",
+   "link_type": "Page",
+   "show_arrow": 0,
+   "type": "Link",
+   "idx": 3
   },
   {
    "child": 0,
@@ -42,7 +55,7 @@
    "link_type": "DocType",
    "show_arrow": 0,
    "type": "Section Break",
-   "idx": 3
+   "idx": 4
   },
   {
    "child": 1,
@@ -55,7 +68,7 @@
    "link_type": "DocType",
    "show_arrow": 0,
    "type": "Link",
-   "idx": 4
+   "idx": 5
   },
   {
    "child": 1,
@@ -68,7 +81,7 @@
    "link_type": "DocType",
    "show_arrow": 0,
    "type": "Link",
-   "idx": 5
+   "idx": 6
   },
   {
    "child": 1,
@@ -81,7 +94,7 @@
    "link_type": "DocType",
    "show_arrow": 0,
    "type": "Link",
-   "idx": 6
+   "idx": 7
   },
   {
    "child": 1,
@@ -94,7 +107,7 @@
    "show_arrow": 0,
    "type": "Link",
    "url": "/reserve",
-   "idx": 7
+   "idx": 8
   },
   {
    "child": 1,
@@ -107,7 +120,7 @@
    "link_type": "DocType",
    "show_arrow": 0,
    "type": "Link",
-   "idx": 8
+   "idx": 9
   },
   {
    "child": 1,
@@ -120,7 +133,7 @@
    "link_type": "DocType",
    "show_arrow": 0,
    "type": "Link",
-   "idx": 9
+   "idx": 10
   },
   {
    "child": 1,
@@ -133,7 +146,7 @@
    "link_type": "DocType",
    "show_arrow": 0,
    "type": "Link",
-   "idx": 10
+   "idx": 11
   },
   {
    "child": 1,
@@ -146,7 +159,7 @@
    "link_type": "DocType",
    "show_arrow": 0,
    "type": "Link",
-   "idx": 11
+   "idx": 12
   },
   {
    "child": 0,
@@ -158,7 +171,7 @@
    "link_type": "DocType",
    "show_arrow": 0,
    "type": "Section Break",
-   "idx": 12
+   "idx": 13
   },
   {
    "child": 1,
@@ -171,7 +184,7 @@
    "link_type": "DocType",
    "show_arrow": 0,
    "type": "Link",
-   "idx": 13
+   "idx": 14
   },
   {
    "child": 1,
@@ -184,7 +197,7 @@
    "link_type": "DocType",
    "show_arrow": 0,
    "type": "Link",
-   "idx": 14
+   "idx": 15
   },
   {
    "child": 1,
@@ -197,7 +210,7 @@
    "link_type": "DocType",
    "show_arrow": 0,
    "type": "Link",
-   "idx": 15
+   "idx": 16
   },
   {
    "child": 1,
@@ -210,7 +223,7 @@
    "link_type": "DocType",
    "show_arrow": 0,
    "type": "Link",
-   "idx": 16
+   "idx": 17
   },
   {
    "child": 1,
@@ -223,7 +236,7 @@
    "link_type": "DocType",
    "show_arrow": 0,
    "type": "Link",
-   "idx": 17
+   "idx": 18
   },
   {
    "child": 1,
@@ -236,7 +249,7 @@
    "link_type": "DocType",
    "show_arrow": 0,
    "type": "Link",
-   "idx": 18
+   "idx": 19
   },
   {
    "child": 1,
@@ -249,7 +262,7 @@
    "link_type": "DocType",
    "show_arrow": 0,
    "type": "Link",
-   "idx": 19
+   "idx": 20
   },
   {
    "child": 0,
@@ -261,7 +274,7 @@
    "link_type": "DocType",
    "show_arrow": 0,
    "type": "Section Break",
-   "idx": 20
+   "idx": 21
   },
   {
    "child": 1,
@@ -274,7 +287,7 @@
    "link_type": "DocType",
    "show_arrow": 0,
    "type": "Link",
-   "idx": 21
+   "idx": 22
   },
   {
    "child": 1,
@@ -287,7 +300,7 @@
    "link_type": "DocType",
    "show_arrow": 0,
    "type": "Link",
-   "idx": 22
+   "idx": 23
   },
   {
    "child": 1,
@@ -300,7 +313,7 @@
    "link_type": "DocType",
    "show_arrow": 0,
    "type": "Link",
-   "idx": 23
+   "idx": 24
   },
   {
    "child": 1,
@@ -313,7 +326,7 @@
    "link_type": "DocType",
    "show_arrow": 0,
    "type": "Link",
-   "idx": 24
+   "idx": 25
   },
   {
    "child": 1,
@@ -321,12 +334,12 @@
    "icon": "",
    "indent": 0,
    "keep_closed": 0,
-   "label": "Kitchen Stations",
+   "label": "Production Centers",
    "link_to": "Ren Station",
    "link_type": "DocType",
    "show_arrow": 0,
    "type": "Link",
-   "idx": 25
+   "idx": 26
   },
   {
    "child": 1,
@@ -339,7 +352,7 @@
    "link_type": "DocType",
    "show_arrow": 0,
    "type": "Link",
-   "idx": 26
+   "idx": 27
   },
   {
    "child": 0,
@@ -351,7 +364,7 @@
    "link_type": "DocType",
    "show_arrow": 0,
    "type": "Section Break",
-   "idx": 27
+   "idx": 28
   },
   {
    "child": 1,
@@ -364,7 +377,7 @@
    "link_type": "DocType",
    "show_arrow": 0,
    "type": "Link",
-   "idx": 28
+   "idx": 29
   },
   {
    "child": 1,
@@ -377,7 +390,7 @@
    "link_type": "DocType",
    "show_arrow": 0,
    "type": "Link",
-   "idx": 29
+   "idx": 30
   },
   {
    "child": 1,
@@ -390,7 +403,7 @@
    "link_type": "DocType",
    "show_arrow": 0,
    "type": "Link",
-   "idx": 30
+   "idx": 31
   },
   {
    "child": 0,
@@ -402,7 +415,7 @@
    "link_type": "DocType",
    "show_arrow": 0,
    "type": "Section Break",
-   "idx": 31
+   "idx": 32
   },
   {
    "child": 1,
@@ -415,7 +428,7 @@
    "link_type": "Report",
    "show_arrow": 0,
    "type": "Link",
-   "idx": 32
+   "idx": 33
   },
   {
    "child": 1,
@@ -428,7 +441,7 @@
    "link_type": "DocType",
    "show_arrow": 0,
    "type": "Link",
-   "idx": 33
+   "idx": 34
   },
   {
    "child": 1,
@@ -441,7 +454,7 @@
    "link_type": "DocType",
    "show_arrow": 0,
    "type": "Link",
-   "idx": 34
+   "idx": 35
   },
   {
    "child": 1,
@@ -454,7 +467,7 @@
    "link_type": "DocType",
    "show_arrow": 0,
    "type": "Link",
-   "idx": 35
+   "idx": 36
   },
   {
    "child": 0,
@@ -466,7 +479,7 @@
    "link_type": "DocType",
    "show_arrow": 0,
    "type": "Section Break",
-   "idx": 36
+   "idx": 37
   },
   {
    "child": 1,
@@ -479,7 +492,7 @@
    "link_type": "DocType",
    "show_arrow": 0,
    "type": "Link",
-   "idx": 37
+   "idx": 38
   },
   {
    "child": 1,
@@ -492,7 +505,7 @@
    "url": "/table_qr",
    "show_arrow": 0,
    "type": "Link",
-   "idx": 38
+   "idx": 39
   },
   {
    "child": 1,
@@ -505,7 +518,7 @@
    "url": "/order",
    "show_arrow": 0,
    "type": "Link",
-   "idx": 39
+   "idx": 40
   },
   {
    "child": 0,
@@ -517,7 +530,7 @@
    "link_type": "DocType",
    "show_arrow": 0,
    "type": "Section Break",
-   "idx": 40
+   "idx": 41
   },
   {
    "child": 1,
@@ -530,7 +543,7 @@
    "link_type": "DocType",
    "show_arrow": 0,
    "type": "Link",
-   "idx": 41
+   "idx": 42
   },
   {
    "child": 1,
@@ -543,7 +556,7 @@
    "link_type": "DocType",
    "show_arrow": 0,
    "type": "Link",
-   "idx": 42
+   "idx": 43
   },
   {
    "child": 0,
@@ -556,7 +569,20 @@
    "link_type": "DocType",
    "show_arrow": 0,
    "type": "Link",
-   "idx": 43
+   "idx": 44
+  },
+  {
+   "child": 0,
+   "collapsible": 1,
+   "icon": "shield-check",
+   "indent": 0,
+   "keep_closed": 0,
+   "label": "Roles",
+   "link_to": "Ren Role",
+   "link_type": "DocType",
+   "show_arrow": 0,
+   "type": "Link",
+   "idx": 45
   },
   {
    "child": 0,
@@ -569,7 +595,7 @@
    "link_type": "DocType",
    "show_arrow": 0,
    "type": "Link",
-   "idx": 44
+   "idx": 46
   },
   {
    "child": 0,
@@ -582,10 +608,10 @@
    "link_type": "DocType",
    "show_arrow": 0,
    "type": "Link",
-   "idx": 45
+   "idx": 47
   }
  ],
- "modified": "2026-10-05 22:00:00.000000",
+ "modified": "2026-10-08 21:00:00.000000",
  "modified_by": "Administrator",
  "module": "Ren POS",
  "name": "Restaurant",

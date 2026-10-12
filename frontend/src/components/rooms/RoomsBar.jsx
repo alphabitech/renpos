@@ -19,52 +19,48 @@ export function RoomsBar() {
 
   if(!ready || !currentFloor) return ;
 
+  // rooms as tabs in the Frappe style: the current one filled like a default button,
+  // open orders as a badge set into its top-right corner
+  const tab = (active) => `relative shrink-0 h-9 ${isMobile ? 'px-3' : 'px-4'} rounded-lg flex items-center gap-2 text-sm font-medium whitespace-nowrap transition-colors overflow-hidden ${
+    active ? 'bg-secondary text-foreground' : 'text-muted-foreground hover:text-foreground hover:bg-accent'
+  }`
   const renderRooms = () => {
-    if(!rooms || rooms.length == 0) return (
-      <div className="flex-1 flex items-stretch overflow-x-auto">
-        <div
-          className={`relative flex-1 min-w-[120px] flex items-center justify-center px-4 py-3 text-center font-medium transition-colors border-r border-muted`}
-        >
-          <span className="truncate">No Rooms</span>
-        </div>
+    if (!rooms || rooms.length == 0) return (
+      <div className="flex-1 flex items-center px-3 text-sm text-muted-foreground">
+        {__("No rooms yet")}
       </div>
     )
 
     return (
-      <div className="flex-1 flex items-stretch overflow-x-auto">
-        {rooms.map((room) => (
-          <button
-            key={room.name}
-            onClick={() => setCurrentRoom(room)}
-            className={`relative flex-1 ${isMobile ? 'min-w-[84px] px-3' : 'min-w-[120px] px-4'} flex items-center justify-center py-3 text-center font-medium transition-colors border-r border-muted ${
-              currentRoom?.name === room.name
-                ? 'bg-foreground/20'
-                : 'hover:bg-gray-700/40'
-            }`}
-          >
-            <span className="truncate">{room.description}</span>
-            
-            {room.orders_count > 0 && (
-              <span className="absolute top-1 right-1 bg-yellow-500 text-black text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full">
-                {room.orders_count}
-              </span>
-            )}
-          </button>
-        ))}
+      <div className="flex-1 min-w-0 flex items-center gap-1.5 px-2 overflow-x-auto scrollbar-none">
+        {rooms.map((room) => {
+          const active = currentRoom?.name === room.name
+          return (
+            <button key={room.name} onClick={() => setCurrentRoom(room)} className={`${tab(active)} ${room.orders_count > 0 ? 'pr-7' : ''}`}>
+              <span className="truncate max-w-[180px]">{room.description}</span>
+              {room.orders_count > 0 && (
+                <span title={__("Open orders")}
+                  className="absolute top-0 right-0 min-w-[20px] h-[17px] px-1.5 rounded-bl-md bg-amber-500 text-black font-bold flex items-center justify-center leading-none"
+                  style={{ fontSize: 10.5 }}>
+                  {room.orders_count}
+                </span>
+              )}
+            </button>
+          )
+        })}
       </div>
     )
   }
 
   return (
-    <div className="flex items-stretch shrink-0 h-12 border-b border-border">
+    <div className="flex items-center gap-1 shrink-0 h-14 px-2 border-b border-border">
       {isMobile && <FloorPicker />}
       {!isMobile && generalCustomAccess() && REN?.access?.edit_floor !== 0 &&
         <button
           onClick={() => setEditing(!editing)}
-          className={`w-12 flex items-center justify-center transition-colors ${
-            editing 
-              ? 'bg-primary/20' 
-              : 'text-color hover:text-secondary hover:bg-primary/20'
+          title={editing ? __("Done editing") : __("Edit the floor plan")}
+          className={`shrink-0 w-9 h-9 rounded-lg flex items-center justify-center transition-colors ${
+            editing ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground hover:bg-accent'
           }`}
         >
           <Pencil size={18} />
@@ -75,7 +71,7 @@ export function RoomsBar() {
         <button
           onClick={() => setDeliveryOpen(true)}
           title={__("New delivery order")}
-          className={`${isMobile ? 'w-12 justify-center' : 'px-3 gap-2'} flex items-center border-l border-border text-muted-foreground hover:text-foreground hover:bg-primary/20 transition-colors`}
+          className={`shrink-0 h-9 ${isMobile ? 'w-9 justify-center' : 'px-3 gap-2'} rounded-lg bg-secondary text-secondary-foreground hover:bg-accent flex items-center transition-colors`}
         >
           <Truck size={18} />
           {!isMobile && <span className="text-sm font-medium">{__("Delivery")}</span>}
@@ -86,7 +82,7 @@ export function RoomsBar() {
         <button
           onClick={() => setRegisterOpen(true)}
           title={__("Cash register")}
-          className="w-12 flex items-center justify-center border-l border-border text-muted-foreground hover:text-foreground hover:bg-primary/20 transition-colors"
+          className="shrink-0 w-9 h-9 rounded-lg flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
         >
           <Landmark size={18} />
         </button>
@@ -97,7 +93,8 @@ export function RoomsBar() {
       )}
       {editing && can("room.create") && (
         <button 
-          className="w-12 flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-primary/20 transition-colors"
+          title={__("Add a room")}
+          className="shrink-0 w-9 h-9 rounded-lg border border-dashed border-border flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
           onClick={addRoom}
         >
           <Plus size={20} />
@@ -124,10 +121,10 @@ function FloorPicker() {
   const multiple = floors.length > 1
 
   return (
-    <div ref={ref} className="relative shrink-0 border-r border-border">
+    <div ref={ref} className="relative shrink-0">
       <button
         onClick={() => multiple && setOpen(!open)}
-        className="h-full max-w-[120px] flex items-center gap-1 px-3 text-sm font-semibold"
+        className="h-9 max-w-[130px] flex items-center gap-1 px-3 rounded-lg bg-secondary text-secondary-foreground text-sm font-semibold"
       >
         <span className="truncate">{currentFloor?.description}</span>
         {multiple && <ChevronDown size={15} className="shrink-0 text-muted-foreground" />}

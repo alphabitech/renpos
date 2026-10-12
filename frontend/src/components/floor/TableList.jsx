@@ -6,9 +6,9 @@ import { usePersistedState } from '@/hooks/usePersistedState'
 const FILTERS = [
   { key: 'all', label: 'All' },
   { key: 'free', label: 'Free' },
-  { key: 'mine', label: 'Yours' },
-  { key: 'occupied', label: 'Occupied' },
+  { key: 'seated', label: 'Seated' },
   { key: 'reserved', label: 'Reserved' },
+  { key: 'bill', label: 'Bill' },
 ]
 
 const byName = (a, b) => String(a.description || a.name).localeCompare(String(b.description || b.name), undefined, { numeric: true })
@@ -23,10 +23,10 @@ export function TableList({ tables, room, tools }) {
   const [filter, setFilter] = usePersistedState('ren_table_filter', 'all')
 
   const counts = useMemo(() => {
-    const c = { all: tables.length, free: 0, mine: 0, occupied: 0, reserved: 0 }
+    const c = { all: tables.length, free: 0, seated: 0, reserved: 0, bill: 0 }
     tables.forEach((t) => { c[tableState(t)] += 1 })
-    // "occupied" includes yours: it's every table with an open order
-    c.occupied += c.mine
+    // "seated" includes those waiting for the bill: every table with an open order
+    c.seated += c.bill
     return c
   }, [tables])
 
@@ -35,7 +35,7 @@ export function TableList({ tables, room, tools }) {
     return tables
       .filter((t) => {
         const s = tableState(t)
-        if (filter === 'occupied' ? !(s === 'occupied' || s === 'mine') : filter !== 'all' && s !== filter) return false
+        if (filter === 'seated' ? !(s === 'seated' || s === 'bill') : filter !== 'all' && s !== filter) return false
         if (!q) return true
         return [t.description, t.name, t.customer, t.reservation?.guest].some((v) => String(v || '').toLowerCase().includes(q))
       })

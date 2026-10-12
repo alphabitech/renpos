@@ -171,12 +171,15 @@ class TestPrinting(FrappeTestCase):
 		bill = self.front_hw.wait(n + 1)[-1]
 		self.assertIn(b"TOTAL", bill)
 		self.assertNotIn(b"\x1bp\x00", bill)             # a bill never opens the drawer
+		table = lambda: frappe.get_doc("Ren Table", self.fx["table"])
+		self.assertEqual(table().bill_requested, 1)        # the floor plan shows it waiting to pay
 
 		res = order_api.process_payment(order, json.dumps([{"mode_of_payment": "Cash", "amount": 20}]))
 		self.assertTrue(res["print_job"])
 		receipt = self.front_hw.wait(n + 2)[-1]
 		self.assertIn(b"\x1bp\x00", receipt)             # cash -> drawer
 		self.assertIn(b"Change", receipt)
+		self.assertEqual(table().bill_requested, 0)        # paid: no longer waiting
 
 	def test_card_payment_keeps_drawer_closed(self):
 		frappe.set_user("Administrator")

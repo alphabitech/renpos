@@ -1,5 +1,5 @@
 import { useRestaurant } from '../../context/RestaurantContext.jsx'
-import { Table } from '../objects/Table.jsx'
+import { Table, tableState, STATE_STYLE } from '../objects/Table.jsx'
 import { TableList } from './TableList.jsx'
 import { ProductionDock, ProductionSheet, ProductionHome } from './ProductionDock.jsx'
 import { useStationSummary } from '@/hooks/useStationSummary'
@@ -145,13 +145,13 @@ export function FloorMap() {
           ) : (
             <div className="flex-1 flex flex-col bg-transparent relative min-h-0 min-w-0">
               {editing && (
-                <div
-                  className="flex items-center justify-between px-2 py-2 bg-transparent absolute top-0 left-0 right-0 z-10"
-                >
-                  <div className="flex items-center gap-2">
+                // two separate groups (left / right), not a full-width bar: an invisible
+                // strip across the plan would swallow clicks and drags on the tables under it
+                <>
+                  <div className="absolute top-2 left-2 z-10 flex items-center gap-2">
                     {currentRoom ? <AddTableButton onAdd={addTable} /> : null}
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="absolute top-2 right-2 z-10 flex items-center gap-2">
                     {currentRoom ? (
                       <>
                         <EditRoomButton onClick={handleRoomEdit}/>
@@ -160,7 +160,7 @@ export function FloorMap() {
                     ) : null}
                     <MenuButton onClick={() => setMenuOpen(true)}/>
                   </div>
-                </div>
+                </>
               )}
 
               {view === 'list' ? (
@@ -168,6 +168,7 @@ export function FloorMap() {
               ) : (
                 <>
                   {tools && <div className="absolute top-2 right-2 z-10">{tools}</div>}
+                  {!editing && currentRoom && tables?.length > 0 && <StateLegend tables={tables} />}
                   <div
                     className="flex-1 relative overflow-auto min-h-0"
                     onMouseDown={handleFloorClick}
@@ -194,6 +195,24 @@ export function FloorMap() {
         {showSheet && <ProductionSheet stations={stations} live={live} />}
       </div>
     </>
+  )
+}
+
+// what the table looks mean, with how many there are of each
+function StateLegend({ tables }) {
+  const count = { free: 0, seated: 0, reserved: 0, bill: 0 }
+  tables.forEach((t) => { count[tableState(t)] += 1 })
+  return (
+    <div className="absolute bottom-3 left-3 z-10 flex items-center gap-3 h-8 px-3 rounded-lg bg-card border border-border shadow-sm text-xs text-muted-foreground pointer-events-none">
+      {Object.entries(STATE_STYLE).map(([k, st]) => (
+        <span key={k} className="flex items-center gap-1.5 whitespace-nowrap">
+          <span className="w-2.5 h-2.5 rounded-full" style={k === 'free'
+            ? { border: `1.5px solid ${st.dot}` }
+            : k === 'reserved' ? { border: `1.5px dashed ${st.dot}` } : { backgroundColor: st.dot }} />
+          {__(st.label)} <b className="text-foreground font-semibold">{count[k]}</b>
+        </span>
+      ))}
+    </div>
   )
 }
 

@@ -1,0 +1,20 @@
+<svg viewBox="0 20 760 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A register shift">
+  <defs><marker id="rg-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="arrow"/></marker></defs>
+  <rect x="10" y="30" width="200" height="120" rx="12" class="green"/>
+  <text x="26" y="56" class="b t-green">Open register</text>
+  <text x="26" y="78" class="sm">count the opening float</text>
+  <text x="26" y="98" class="sm">→ POS Opening Entry</text>
+  <text x="26" y="128" class="sm muted">one per POS Profile at a time</text>
+  <path d="M210 90 L260 90" class="line" marker-end="url(#rg-a)"/>
+  <rect x="264" y="30" width="220" height="120" rx="12" class="box"/>
+  <text x="280" y="56" class="b">The shift</text>
+  <text x="280" y="78" class="sm">payments, tips, voids</text>
+  <text x="280" y="98" class="sm">live report (X report)</text>
+  <text x="280" y="128" class="sm muted">open drawer: no-sale</text>
+  <path d="M484 90 L534 90" class="line" marker-end="url(#rg-a)"/>
+  <rect x="538" y="30" width="212" height="120" rx="12" class="blue"/>
+  <text x="554" y="56" class="b t-blue">Close register</text>
+  <text x="554" y="78" class="sm">count each method:</text>
+  <text x="554" y="98" class="sm">expected · counted · diff.</text>
+  <text x="554" y="128" class="sm muted">→ POS Closing Entry (Z)</text>
+</svg>

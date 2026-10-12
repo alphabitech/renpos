@@ -86,6 +86,23 @@ def _status_info(statuses):
     return {r.name: r for r in rows}
 
 
+# Steps strip of the screen: the station's flow with what left it lately.
+OUT_MINUTES = 30
+
+
+def _steps(st, steps, info):
+    """[{status, message, color}] of the flow, and how many lines reached its last step lately."""
+    out = [{"status": s, "message": (info.get(s) or {}).get("message") or s,
+            "color": (info.get(s) or {}).get("color")} for s in steps]
+    done = 0
+    if steps:
+        done = frappe.db.count("Ren Kitchen Status Log", {
+            "station": st.name, "to_status": steps[-1], "undone": 0,
+            "changed_at": [">=", add_to_date(now_datetime(), minutes=-OUT_MINUTES)],
+        })
+    return out, done
+
+
 def _rounds(orders):
     """{order: [ordered_time, ...]} of every round sent, to number the tickets."""
     if not orders:
@@ -279,9 +296,11 @@ def get_station_queue(station):
         }
 
     if whole:
+        step_list, done = _steps(st, steps, info)
         return {
             "station": {"name": st.name, "description": st.description, "group_items_by_order": 1,
                         "whole_order": 1, "flow": steps},
+            "steps": step_list, "done_recent": done, "out_minutes": OUT_MINUTES,
             "server_time": now_datetime(),
             "tickets": dispatch.tickets(st, status_block, modifier_texts),
             "voids": recent_voids(st),
@@ -326,10 +345,12 @@ def get_station_queue(station):
         else:
             t["status"] = earliest
 
+    step_list, done = _steps(st, steps, info)
     return {
         "station": {
             "name": st.name, "description": st.description, "group_items_by_order": grouped, "flow": steps,
         },
+        "steps": step_list, "done_recent": done, "out_minutes": OUT_MINUTES,
         "server_time": now_datetime(),
         "tickets": sorted(tickets.values(), key=lambda t: str(t["ordered_time"] or "")),
         "voids": recent_voids(st),

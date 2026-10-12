@@ -419,7 +419,11 @@ def print_bill(order_name):
 	from renpos.api.invoicing import billing_profile_for
 	printer = _receipt_printer(billing_profile_for(order))
 	_p, width = _printer(printer)
-	return queue_job(printer, "Bill", bill_ticket(order, width), "Ren Order", order.name)
+	job = queue_job(printer, "Bill", bill_ticket(order, width), "Ren Order", order.name)
+	if job and order.get("table"):
+		# the floor plan shows the table as waiting for its bill
+		frappe.get_doc("Ren Table", order.table).synchronize()
+	return job
 
 
 @frappe.whitelist()

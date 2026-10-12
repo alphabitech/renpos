@@ -12,6 +12,7 @@ export function FloorObject({
   renderBadges,
   renderOverlay,
   allowShape = true,
+  appearance,
 }) {
   const { editing, currentTable, callMethod } = useRestaurant()
   const [data, setData] = useState(initialData)
@@ -26,6 +27,8 @@ export function FloorObject({
   const isSelected = editing && currentTable?.name === data.name
   const isRound = data.shape === 'Round'
   const bgColor = data.color || defaultColor
+  // the object's own color is always the base; `appearance` may restyle it by state (outline, ring...)
+  const look = (!editing && appearance?.(data, bgColor)) || {}
 
   useEffect(() => {
     let style = {}
@@ -95,12 +98,13 @@ export function FloorObject({
             ${isRound ? 'rounded-full' : 'rounded-lg'}
             ${isSelected ? 'ring-2 ring-foreground/70 ring-offset-2 ring-offset-foreground/20' : ''}
             ${isDragging ? 'opacity-80' : ''}
+            ${look.className || ''}
           `}
-          style={{ backgroundColor: bgColor }}
+          style={{ backgroundColor: bgColor, ...look.style }}
         >
           {renderOverlay?.(data)}
 
-          <span className="relative z-10 text-3xl font-extralight drop-shadow-lg opacity-70">
+          <span className="relative z-10 text-3xl font-extralight drop-shadow-lg opacity-70" style={look.labelStyle}>
             {data.description}
           </span>
 

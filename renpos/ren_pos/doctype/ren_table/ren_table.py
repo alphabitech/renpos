@@ -33,6 +33,7 @@ class RenTable(RenBase):
         data = self.get_data(fields)
         data["reservation"] = self.reservation
         data["status"] = "Reserved" if data["reservation"] else "Available"
+        data["bill_requested"] = self.bill_requested if data.get("orders_count") else 0
 
         return data
 
@@ -44,6 +45,18 @@ class RenTable(RenBase):
             "show_in_pos": 1,
             "status": ["not in", ["Cancelled", "Invoiced", "Opened"]],
         })
+
+    @property
+    def bill_requested(self):
+        """The bill of an open order was printed after its last round: the guests are waiting to pay."""
+        return 1 if frappe.db.sql("""SELECT 1 FROM `tabRen Print Job` j
+            JOIN `tabRen Order` o ON o.name = j.reference_name
+            WHERE j.reference_doctype = 'Ren Order' AND j.job_type = 'Bill'
+              AND o.`table` = %s AND o.show_in_pos = 1
+              AND o.status NOT IN ('Cancelled', 'Invoiced', 'Opened')
+              AND j.creation >= IFNULL((SELECT MAX(i.ordered_time) FROM `tabRen Order Item` i
+                                        WHERE i.parent = o.name AND i.parenttype = 'Ren Order'), o.creation)
+            LIMIT 1""", self.name) else 0
 
     @property
     def status(self):

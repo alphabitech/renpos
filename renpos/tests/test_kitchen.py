@@ -116,9 +116,14 @@ class TestKitchen(KitchenCase):
         self.assertEqual(ticket["table"], self.fx["table"])
         self.assertEqual(ticket["round"], 1)
         self.assertEqual(q["station"]["flow"], ["Sent", "Processing", "Completed"])
+        # the steps strip: the flow with each status's label, and what left the station lately
+        self.assertEqual([s["status"] for s in q["steps"]], ["Sent", "Processing", "Completed"])
+        self.assertEqual(q["steps"][0]["message"], "Waiting")
+        done_before = q["done_recent"]
 
         self.assertEqual(kitchen_api.advance(self.station, ("k-a" + R))["status"], "Processing")
         self.assertEqual(kitchen_api.advance(self.station, ("k-a" + R))["status"], "Completed")
+        self.assertEqual(kitchen_api.get_station_queue(self.station)["done_recent"], done_before + 1)
         # completed lines leave the queue and can't advance further
         (ticket,) = ticket_of(kitchen_api.get_station_queue(self.station), order)
         self.assertEqual([i["identifier"] for i in ticket["items"]], [("k-b" + R)])

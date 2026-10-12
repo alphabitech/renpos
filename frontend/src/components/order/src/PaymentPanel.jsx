@@ -245,6 +245,7 @@ export function PaymentPanel({ open, onClose, orderName, title, waitForSync, onP
     setActiveMode(mode);
     freshInput.current = true;
     setAmounts((prev) => {
+      if (splitN > 1) return prev; // split evenly: each guest's share is added by payNextShare
       if (parseFloat(prev[mode]) > 0) return prev;
       const others = Object.entries(prev)
         .filter(([m]) => m !== mode)
@@ -476,7 +477,7 @@ export function PaymentPanel({ open, onClose, orderName, title, waitForSync, onP
           <button onClick={printInvoice} className="flex items-center gap-2 px-5 py-3 rounded-xl bg-muted hover:bg-muted/70 font-semibold">
             <Printer size={18} /> {__("Print")}
           </button>
-          <button onClick={finish} className="px-8 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold">
+          <button onClick={finish} className="px-8 py-3 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-bold">
             {__("Done")}
           </button>
         </div>
@@ -580,7 +581,7 @@ export function PaymentPanel({ open, onClose, orderName, title, waitForSync, onP
             </div>
           )}
 
-          <div className="rounded-xl bg-blue-600/10 border border-blue-500/30 p-4">
+          <div className="rounded-xl bg-primary/10 border border-primary/30 p-4">
             {(tip > 0 || points > 0) && (
               <p className="text-xs text-muted-foreground tabular-nums">
                 {__("Bill")} {money(billDue, currency)}
@@ -588,7 +589,7 @@ export function PaymentPanel({ open, onClose, orderName, title, waitForSync, onP
                 {points > 0 && <> − {__("Points")} {money(pointsValue, currency)}</>}
               </p>
             )}
-            <p className="text-xs uppercase tracking-wide text-blue-300">{__("Total to pay")}</p>
+            <p className="text-xs uppercase tracking-wide text-muted-foreground">{__("Total to pay")}</p>
             <p className="text-4xl font-extrabold text-card-foreground tabular-nums">{money(due, currency)}</p>
           </div>
 
@@ -625,7 +626,7 @@ export function PaymentPanel({ open, onClose, orderName, title, waitForSync, onP
                   <p className="text-sm text-muted-foreground max-w-xs">
                     {__("Open your register (POS Opening Entry) for {0} to take payments.", [register.pos_profile])}
                   </p>
-                  <button onClick={openRegister} className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold">
+                  <button onClick={openRegister} className="px-5 py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-semibold">
                     {__("Open register")}
                   </button>
                 </>
@@ -667,7 +668,7 @@ export function PaymentPanel({ open, onClose, orderName, title, waitForSync, onP
                       const part = parts[i];
                       return (
                         <span key={i} className={`px-2.5 py-1 rounded-lg text-xs tabular-nums border ${
-                          part ? "border-emerald-500/50 bg-emerald-500/10 text-emerald-300" : i === parts.length ? "border-blue-500 bg-blue-600/15" : "border-border"
+                          part ? "border-emerald-500/50 bg-emerald-500/10 text-emerald-300" : i === parts.length ? "border-primary bg-primary/15" : "border-border"
                         }`}>
                           {__("Guest {0}", [i + 1])} · {money(amount, currency)}{part ? ` · ${part.mode}` : ""}
                         </span>
@@ -676,7 +677,7 @@ export function PaymentPanel({ open, onClose, orderName, title, waitForSync, onP
                   </div>
                   {parts.length < shares.length ? (
                     <button onClick={payNextShare} disabled={paying || !activeMode}
-                            className="w-full py-2.5 rounded-lg bg-blue-600/80 hover:bg-blue-600 text-white text-sm font-semibold">
+                            className="w-full py-2.5 rounded-lg bg-primary/80 hover:bg-primary text-primary-foreground text-sm font-semibold">
                       {__("Guest {0} pays {1} with {2}", [parts.length + 1, money(shares[parts.length], currency), activeMode || "…"])}
                     </button>
                   ) : (
@@ -701,10 +702,10 @@ export function PaymentPanel({ open, onClose, orderName, title, waitForSync, onP
                       onClick={() => selectMode(m.mode_of_payment)}
                       disabled={paying}
                       className={`flex items-center justify-between gap-2 px-3 py-3 rounded-xl border text-left transition-colors
-                        ${active ? "border-blue-500 bg-blue-600/15" : "border-border bg-muted/40 hover:bg-muted"}`}
+                        ${active ? "border-primary bg-primary/15" : "border-border bg-muted/40 hover:bg-muted"}`}
                     >
                       <span className="flex items-center gap-2 min-w-0">
-                        <Icon size={18} className={active ? "text-blue-300" : "text-muted-foreground"} />
+                        <Icon size={18} className={active ? "text-foreground" : "text-muted-foreground"} />
                         <span className="truncate font-medium">{m.mode_of_payment}</span>
                       </span>
                       {value > 0 && (
@@ -717,10 +718,10 @@ export function PaymentPanel({ open, onClose, orderName, title, waitForSync, onP
 
               {/* Card reader for the active mode */}
               {activeMode && activeReaders.length > 0 && (
-                <div className="rounded-xl border border-blue-500/40 bg-blue-600/10 p-3 space-y-2">
+                <div className="rounded-xl border border-primary/40 bg-primary/10 p-3 space-y-2">
                   {cardPending ? (
                     <div className="flex items-center gap-3">
-                      <Loader2 size={22} className="animate-spin text-blue-300 shrink-0" />
+                      <Loader2 size={22} className="animate-spin text-foreground shrink-0" />
                       <div className="flex-1 min-w-0">
                         <p className="font-semibold">{__("Waiting for card on {0}", [cardPending.label])}</p>
                         <p className="text-xs text-muted-foreground tabular-nums">{money(cardPending.amount, currency)}</p>
@@ -733,7 +734,7 @@ export function PaymentPanel({ open, onClose, orderName, title, waitForSync, onP
                         <div className="flex flex-wrap gap-1.5">
                           {activeReaders.map((r) => (
                             <button key={r.reader} onClick={() => setReaderId(r.reader)}
-                                    className={`px-2.5 py-1 rounded-lg text-xs border ${r.reader === activeReader?.reader ? "border-blue-500 bg-blue-600/20" : "border-border"}`}>
+                                    className={`px-2.5 py-1 rounded-lg text-xs border ${r.reader === activeReader?.reader ? "border-primary bg-primary/20" : "border-border"}`}>
                               {r.label}
                             </button>
                           ))}
@@ -743,7 +744,7 @@ export function PaymentPanel({ open, onClose, orderName, title, waitForSync, onP
                         <button
                           onClick={() => startCard(parseFloat(amounts[activeMode]) || remaining)}
                           disabled={paying || tipLoading || remaining <= 0}
-                          className="w-full py-3 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-semibold disabled:opacity-40"
+                          className="w-full py-3 rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground font-semibold disabled:opacity-40"
                         >
                           {__("Charge {0} on {1}", [money(parseFloat(amounts[activeMode]) || remaining, currency), activeReader?.label])}
                         </button>
@@ -775,7 +776,7 @@ export function PaymentPanel({ open, onClose, orderName, title, waitForSync, onP
                     onChange={(e) => { freshInput.current = false; setActiveAmount(e.target.value.replace(/[^0-9.]/g, "")); }}
                     onFocus={(e) => e.target.select()}
                     disabled={paying}
-                    className="w-full rounded-xl bg-background border border-border px-4 py-3 text-3xl font-bold tabular-nums text-right outline-none focus:border-blue-500"
+                    className="w-full rounded-xl bg-background border border-border px-4 py-3 text-3xl font-bold tabular-nums text-right outline-none focus:border-primary"
                   />
                   <div className="flex flex-wrap gap-2">
                     <Quick onClick={() => { freshInput.current = true; selectModeAmount(setAmounts, activeMode, amounts, due, precision); }}>
@@ -809,9 +810,9 @@ export function PaymentPanel({ open, onClose, orderName, title, waitForSync, onP
               <button
                 onClick={charge}
                 disabled={!canCharge || paying}
-                className={`sticky bottom-5 z-10 mt-auto mb-5 w-full min-h-[72px] flex items-center justify-between gap-3 px-6 rounded-2xl transition-colors shadow-lg
+                className={`sticky bottom-5 z-10 mt-auto mb-5 w-full min-h-[72px] flex items-center justify-between gap-3 px-6 rounded-xl transition-colors shadow-lg
                   ${canCharge && !paying
-                    ? "bg-blue-600 hover:bg-blue-500 active:bg-blue-700 text-white shadow-blue-900/40"
+                    ? "bg-primary hover:bg-primary/90 active:bg-primary/80 text-primary-foreground"
                     : "bg-muted text-muted-foreground cursor-not-allowed shadow-none"}`}
               >
                 {paying ? (
@@ -879,7 +880,7 @@ function TipChip({ children, active, onClick, disabled }) {
       onClick={onClick}
       disabled={disabled}
       className={`min-w-[64px] px-3 py-1.5 rounded-lg border text-sm font-semibold text-center transition-colors ${
-        active ? "border-blue-500 bg-blue-600/20 text-card-foreground" : "border-border bg-muted/40 hover:bg-muted text-muted-foreground"
+        active ? "border-primary bg-primary/20 text-card-foreground" : "border-border bg-muted/40 hover:bg-muted text-muted-foreground"
       }`}
     >
       {children}
@@ -918,7 +919,7 @@ function NumberChip({ label, active, disabled, initial = "", placeholder, intege
     return <TipChip active={active} disabled={disabled} onClick={start}>{label}</TipChip>;
   }
   return (
-    <div className="flex items-stretch rounded-lg border border-blue-500 bg-blue-600/10 overflow-hidden">
+    <div className="flex items-stretch rounded-lg border border-primary bg-primary/10 overflow-hidden">
       <input
         ref={inputRef}
         autoFocus
@@ -939,7 +940,7 @@ function NumberChip({ label, active, disabled, initial = "", placeholder, intege
         onClick={apply}
         disabled={text === ""}
         aria-label={__("Apply")}
-        className="px-2.5 bg-blue-600 text-white disabled:opacity-40"
+        className="px-2.5 bg-primary text-primary-foreground disabled:opacity-40"
       >
         <Check size={16} />
       </button>

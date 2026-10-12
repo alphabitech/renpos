@@ -1,0 +1,20 @@
+<svg viewBox="0 20 760 125" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Approving an action with a manager PIN">
+  <defs><marker id="ap-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="arrow"/></marker></defs>
+  <rect x="10" y="30" width="200" height="100" rx="12" class="box"/>
+  <text x="26" y="56" class="b">Server: 20 % off</text>
+  <text x="26" y="78" class="sm">their role allows 0 %</text>
+  <text x="26" y="98" class="sm muted">the POS asks for</text>
+  <text x="26" y="114" class="sm muted">a manager's PIN</text>
+  <path d="M210 80 L270 80" class="line" marker-end="url(#ap-a)"/>
+  <rect x="274" y="30" width="200" height="100" rx="12" class="purple"/>
+  <text x="290" y="56" class="b t-purple">Manager types PIN</text>
+  <text x="290" y="78" class="sm">on the same screen</text>
+  <text x="290" y="98" class="sm muted">their role must allow</text>
+  <text x="290" y="114" class="sm muted">it and Approve with PIN</text>
+  <path d="M474 80 L534 80" class="line" marker-end="url(#ap-a)"/>
+  <rect x="538" y="30" width="212" height="100" rx="12" class="green"/>
+  <text x="554" y="56" class="b t-green">Done, once</text>
+  <text x="554" y="78" class="sm">the discount is applied</text>
+  <text x="554" y="98" class="sm muted">logged with who asked</text>
+  <text x="554" y="114" class="sm muted">and who approved</text>
+</svg>

@@ -6,6 +6,18 @@ app_title = "Ren POS"
 app_publisher = "Quantum Bit Core"
 app_description = "Restaurant point of sale for ERPNext"
 app_icon = "octicon octicon-file-directory"
+app_logo_url = "/assets/renpos/images/renpos-logo.svg"
+
+# the app in the Desk's app switcher and sidebar, with its logo
+add_to_apps_screen = [
+	{
+		"name": "renpos",
+		"logo": "/assets/renpos/images/renpos-logo.svg",
+		"title": "Ren POS",
+		"route": "/desk/ren-pos",
+		"has_permission": "renpos.api.access.check_app_permission",
+	}
+]
 app_color = "grey"
 app_email = "qubitcore.io@gmail.com"
 app_license = "GPL-3.0"
@@ -17,9 +29,11 @@ after_install = "renpos.setup.install.after_install"
 # The React bundle (dist/js/restaurant.js + dist/css/index.css) is NOT
 # included globally: the ren-pos page loads it on demand, so the
 # rest of the Desk doesn't download it or get Tailwind's base styles.
-# meta-form.js stays global: the POS edits rooms, tables and stations with MetaForm.
+# meta-form.js stays global: the POS edits rooms, tables and stations with MetaForm;
+# help-links.js adds a Help button to the restaurant setup forms.
 app_include_js = [
   "/assets/renpos/helper/js/meta-form.js",
+  "/assets/renpos/helper/js/help-links.js",
 ]
 
 # Staff only list/read orders and bookings of the restaurants they work at

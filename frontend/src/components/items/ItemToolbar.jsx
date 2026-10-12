@@ -50,7 +50,7 @@ function ItemToolbar({
                 title={t.name}
                 onClick={() => onItemTypeChange(on ? null : t.name)}
                 style={{ borderColor: t.color || undefined, color: on ? "#fff" : t.color || undefined,
-                         background: on ? t.color || "var(--primary)" : "transparent" }}
+                         background: on ? t.color || "var(--ren-primary)" : "transparent" }}
                 className="px-2.5 py-2 border text-xs font-semibold rounded-lg whitespace-nowrap transition-colors"
               >
                 {compact ? (t.abbreviation || t.name) : t.name}

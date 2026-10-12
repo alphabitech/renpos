@@ -58,7 +58,7 @@ export function TransferDialog({ open, onClose, orderName, onConfirm }) {
                         onClick={() => pick(t)}
                         disabled={t.current || !!busy}
                         className={`relative rounded-xl border px-2 py-3 text-center transition-colors
-                          ${t.current ? "border-blue-500 bg-blue-600/15 cursor-default"
+                          ${t.current ? "border-primary bg-primary/15 cursor-default"
                             : t.orders_count ? "border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20"
                             : "border-border bg-muted/40 hover:bg-muted"}`}
                       >
@@ -68,7 +68,7 @@ export function TransferDialog({ open, onClose, orderName, onConfirm }) {
                           {t.no_of_seats ? <span className="flex items-center gap-0.5"><Users size={12} />{t.no_of_seats}</span> : null}
                           {t.orders_count ? <span className="flex items-center gap-0.5 text-amber-300"><Utensils size={12} />{t.orders_count}</span> : null}
                         </span>
-                        {t.current && <span className="block text-[10px] text-blue-300 mt-0.5">{__("Current")}</span>}
+                        {t.current && <span className="block text-[10px] text-muted-foreground mt-0.5">{__("Current")}</span>}
                       </button>
                     ))}
                   </div>

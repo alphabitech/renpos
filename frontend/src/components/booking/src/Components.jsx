@@ -9,8 +9,8 @@ export function Field({ label, required, icon: Icon, error, children, className 
   return (
     <div className={`space-y-1.5 ${className}`}>
       {label && (
-        <label className="flex items-center gap-1.5 text-xs font-medium text-zinc-400">
-          {Icon && <Icon size={12} className="text-zinc-500" />}
+        <label className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+          {Icon && <Icon size={12} className="text-muted-foreground" />}
           {label}
           {required && <span className="text-amber-500">*</span>}
         </label>
@@ -26,7 +26,7 @@ export function Input({ className = "", ...props }) {
     <input
       className={`
         w-full h-9 px-3 rounded-lg text-sm
-        border border-zinc-700/50
+        border border-border
         focus:outline-none focus:border-amber-500/50 focus:ring-1 focus:ring-amber-500/20
         transition-all duration-200
         disabled:opacity-50 disabled:cursor-not-allowed
@@ -42,7 +42,7 @@ export function Select({ options, className = "", ...props }) {
     <select
       className={`
         w-full h-9 px-3 rounded-lg text-sm
-        border border-zinc-700/50
+        border border-border
         focus:outline-none focus:border-amber-500/50 focus:ring-1 focus:ring-amber-500/20
         transition-all duration-200
         ${className}
@@ -76,8 +76,8 @@ export function TableCard({ table, selected, onClick }) {
         ${isSelected
           ? "border-amber-500 bg-amber-500/10 shadow-lg shadow-amber-500/10"
           : available
-            ? "border-zinc-700/50 bg-zinc-800/50 hover:border-zinc-600 hover:bg-zinc-800"
-            : "border-zinc-800/50 bg-zinc-900/50 opacity-50 cursor-not-allowed"
+            ? "border-border bg-muted/50 hover:border-border hover:bg-accent"
+            : "border-border bg-muted/50 opacity-50 cursor-not-allowed"
         }
       `}
     >
@@ -89,12 +89,12 @@ export function TableCard({ table, selected, onClick }) {
       }`} />
 
       {/* Table name */}
-      <div className="text-base font-semibold text-zinc-200 mb-1">
+      <div className="text-base font-semibold text-foreground mb-1">
         {table.table_name || table.name}
       </div>
 
       {/* Capacity */}
-      <div className="flex items-center gap-1 text-xs text-zinc-500">
+      <div className="flex items-center gap-1 text-xs text-muted-foreground">
         <Users size={11} />
         <span>{table.capacity} seats</span>
       </div>
@@ -127,18 +127,18 @@ export function BookingResultCard({ booking, onSelect }) {
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       onClick={() => onSelect(booking)}
-      className="w-full p-3 rounded-xl border border-zinc-700/50 hover:bg-zinc-800 hover:border-zinc-600 transition-all text-left group"
+      className="w-full p-3 rounded-xl border border-border hover:bg-accent hover:border-border transition-all text-left group"
     >
       <div className="flex items-start justify-between mb-2">
         <div>
-          <div className="text-sm font-semibold text-zinc-200">
+          <div className="text-sm font-semibold text-foreground">
             {booking.customer_name || booking.guest_name}
           </div>
-          <div className="text-xs text-zinc-500 mt-0.5">{booking.name}</div>
+          <div className="text-xs text-muted-foreground mt-0.5">{booking.name}</div>
         </div>
         <StatusBadge status={booking.status} />
       </div>
-      <div className="flex items-center gap-3 text-xs text-zinc-400">
+      <div className="flex items-center gap-3 text-xs text-muted-foreground">
         <span className="flex items-center gap-1">
           <CalendarDays size={11} />
           {booking.reservation_date}
@@ -159,7 +159,7 @@ export function BookingResultCard({ booking, onSelect }) {
         )}
       </div>
       <div className="flex justify-end mt-2">
-        <ChevronRight size={14} className="text-zinc-600 group-hover:text-amber-400 transition-colors" />
+        <ChevronRight size={14} className="text-muted-foreground/70 group-hover:text-amber-400 transition-colors" />
       </div>
     </motion.button>
   );

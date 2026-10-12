@@ -416,8 +416,8 @@ function WaitlistDialog({ onClose, onDone }) {
 }
 
 const STATUS_BAR = {
-  Open: "bg-amber-500/70", Confirmed: "bg-emerald-600/80", Seated: "bg-sky-600/80", Completed: "bg-zinc-600/70",
-  "No Show": "bg-rose-600/60", Cancelled: "bg-zinc-700/40 line-through", Waitlisted: "bg-purple-600/60",
+  Open: "bg-amber-500/70", Confirmed: "bg-emerald-600/80", Seated: "bg-sky-600/80", Completed: "bg-muted-foreground/40",
+  "No Show": "bg-rose-600/60", Cancelled: "bg-muted line-through", Waitlisted: "bg-purple-600/60",
 };
 
 function TimelineRow({ label, sub, rows, day, from, to, onPick }) {

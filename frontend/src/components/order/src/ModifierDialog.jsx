@@ -166,7 +166,7 @@ export function ModifierDialog({
     const full = g.max_select > 1 && Object.keys(chosen).length >= g.max_select;
     return (
       <section key={gkey} id={`mod-group-${gkey}`}
-        className={parent ? "mt-2 ml-4 pl-3 border-l-2 border-blue-500/40" : ""}>
+        className={parent ? "mt-2 ml-4 pl-3 border-l-2 border-primary/40" : ""}>
         <div className="flex items-baseline justify-between gap-2 mb-2">
           <h3 className={`${parent ? "text-sm" : "text-[15px]"} font-semibold m-0`}>{g.title}</h3>
           <span className={`text-xs ${isMissing ? "text-destructive font-semibold" : "text-muted-foreground"}`}>
@@ -189,7 +189,7 @@ export function ModifierDialog({
                 <div
                   className={`min-h-[48px] rounded-xl border flex flex-col transition-colors ${disabled ? "opacity-40" : ""} ${
                     on
-                      ? "border-blue-500 bg-blue-500/15 text-card-foreground"
+                      ? "border-primary bg-primary/15 text-card-foreground"
                       : removed
                         ? "border-dashed border-destructive/50 bg-destructive/5"
                         : isMissing
@@ -205,7 +205,7 @@ export function ModifierDialog({
                     >
                       <span className={`w-5 h-5 shrink-0 flex items-center justify-center border ${
                         g.max_select === 1 ? "rounded-full" : "rounded-md"
-                      } ${on ? "bg-blue-500 border-blue-500 text-white" : "border-muted-foreground/40"}`}>
+                      } ${on ? "bg-primary border-primary text-primary-foreground" : "border-muted-foreground/40"}`}>
                         {on && <Check size={13} strokeWidth={3} />}
                       </span>
                       <span className="flex-1 min-w-0">
@@ -302,7 +302,7 @@ export function ModifierDialog({
                     return (
                       <button key={value} onClick={() => pickValue(attr, value)}
                         className={`min-h-[48px] min-w-[84px] px-4 rounded-xl border flex flex-col items-center justify-center transition-colors ${
-                          active ? "border-blue-500 bg-blue-500/15" : "border-border bg-muted/20 hover:bg-muted/50"
+                          active ? "border-primary bg-primary/15" : "border-border bg-muted/20 hover:bg-muted/50"
                         }`}>
                         <span className="text-sm font-semibold">{value}</span>
                         {price != null && <span className="text-[11px] text-muted-foreground tabular-nums">{formatCurrency(price)}</span>}
@@ -332,8 +332,8 @@ export function ModifierDialog({
           )}
           <button
             onClick={confirm}
-            className={`flex-1 min-h-[48px] rounded-2xl px-4 flex items-center justify-between font-semibold text-white transition-colors ${
-              missing.length ? "bg-blue-600/50" : "bg-blue-600 active:bg-blue-700"
+            className={`flex-1 min-h-[48px] rounded-xl px-4 flex items-center justify-between font-semibold text-primary-foreground transition-colors ${
+              missing.length ? "bg-primary/50" : "bg-primary active:bg-primary/80"
             }`}
           >
             <span>{initial ? __("Update") : __("Add")}</span>

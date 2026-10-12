@@ -1,0 +1,44 @@
+<svg viewBox="0 0 760 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The floor plan screen">
+  <rect x="10" y="10" width="740" height="360" rx="12" class="box"/>
+  <!-- top bar: rooms -->
+  <rect x="10" y="10" width="740" height="44" rx="12" class="soft"/>
+  <rect x="22" y="18" width="30" height="28" rx="6" class="box"/>
+  <path d="M30 38 L42 26 L45 29 L33 41 L29 42 Z" class="line"/>
+  <rect x="64" y="18" width="130" height="28" rx="6" class="soft"/><text x="98" y="37" class="sm b">Main room</text>
+  <path d="M176 18h12a6 6 0 0 1 6 6v10h-12a6 6 0 0 1-6-6z" class="orange"/><text x="181" y="31" class="sm b t-orange">3</text>
+  <text x="232" y="37" class="sm">Terrace</text>
+  <text x="330" y="37" class="sm">Bar</text>
+  <text x="482" y="37" class="sm">Delivery</text>
+  <rect x="548" y="18" width="28" height="28" rx="6" class="box"/>
+  <rect x="584" y="18" width="28" height="28" rx="6" class="box"/>
+  <rect x="620" y="18" width="120" height="28" rx="6" class="box"/><text x="636" y="37" class="sm">Staff menu ▾</text>
+  <!-- floor rail -->
+  <rect x="10" y="54" width="44" height="316" class="soft"/>
+  <rect x="18" y="70" width="28" height="26" rx="6" class="blue"/><text x="28" y="88" class="sm b t-blue">1</text>
+  <rect x="18" y="104" width="28" height="26" rx="6" class="box"/><text x="28" y="122" class="sm">2</text>
+  <!-- tables: their own color stays; the state is drawn on top -->
+  <rect x="90" y="90" width="90" height="60" rx="8" class="green"/><text x="118" y="118" class="b">T-1</text><text x="112" y="138" class="sm muted">4 seats</text>
+  <rect x="205" y="85" width="100" height="70" rx="11" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+  <rect x="210" y="90" width="90" height="60" rx="8" class="green"/><text x="238" y="118" class="b">T-2</text><text x="232" y="138" class="sm">2 orders</text>
+  <circle cx="375" cy="120" r="34" class="green"/><text x="362" y="125" class="b">T-3</text>
+  <rect x="85" y="185" width="160" height="80" rx="11" fill="none" stroke="#f43f5e" stroke-width="2.5"/>
+  <rect x="90" y="190" width="150" height="70" rx="8" class="blue"/><text x="140" y="222" class="b">T-4</text><text x="140" y="242" class="sm t-red b">Bill</text>
+  <rect x="265" y="185" width="100" height="70" rx="11" fill="none" stroke="#0ea5e9" stroke-width="2" stroke-dasharray="5 4"/>
+  <rect x="270" y="190" width="90" height="60" rx="8" class="green"/><text x="294" y="214" class="b">T-5</text><text x="280" y="236" class="sm">8:30 · Lee</text>
+  <!-- tools -->
+  <rect x="440" y="66" width="92" height="30" rx="6" class="box"/><text x="452" y="86" class="sm">Plan | List</text>
+  <rect x="440" y="102" width="92" height="30" rx="6" class="box"/><text x="448" y="122" class="sm">Reservations</text>
+  <!-- production column -->
+  <rect x="540" y="54" width="210" height="316" class="soft"/>
+  <text x="556" y="80" class="sm b muted">PRODUCTION · Floor 1</text>
+  <rect x="554" y="92" width="182" height="54" rx="8" class="box"/>
+  <rect x="554" y="92" width="5" height="54" class="orange"/>
+  <text x="568" y="114" class="b">Kitchen</text><text x="568" y="134" class="sm muted">3 waiting · 7′</text>
+  <rect x="554" y="154" width="182" height="54" rx="8" class="box"/>
+  <rect x="554" y="154" width="5" height="54" class="blue"/>
+  <text x="568" y="176" class="b">Bar</text><text x="568" y="196" class="sm muted">Nothing waiting</text>
+  <!-- callouts -->
+  <text x="70" y="300" class="sm muted">✎ Edit: add rooms and tables, drag and resize them, set shapes.</text>
+  <text x="70" y="320" class="sm muted">Left: floors · Top: rooms · Right: production centers of the floor.</text>
+  <text x="70" y="340" class="sm muted">States: free (outlined) · seated (amber ring) · reserved (dashed) · bill asked (red ring).</text>
+</svg>

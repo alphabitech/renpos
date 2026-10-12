@@ -50,7 +50,7 @@ function ActionButton({ icon: Icon, label, hint, onClick, disabled, badge, varia
     >
       <span className="min-w-0 flex flex-col">
         <span className={`${primary ? "text-[15px] font-bold" : "text-[13px] font-semibold"} leading-tight truncate`}>{label}</span>
-        {hint && <span className={`text-[11px] leading-tight truncate ${primary && !disabled ? "text-white/80" : "text-muted-foreground"}`}>{hint}</span>}
+        {hint && <span className={`text-[11px] leading-tight truncate ${primary && !disabled ? "text-primary-foreground/80" : "text-muted-foreground"}`}>{hint}</span>}
       </span>
       <Icon size={primary ? 20 : 16} className={`shrink-0 ${primary ? "" : "opacity-70"}`} />
       <Badge visible={badge > 0}>{badge}</Badge>
@@ -220,7 +220,7 @@ const PayButton = memo(function PayButton({ totalTax, grandTotal, onPay, hasItem
       disabled={!hasItems}
       className={`w-full flex items-center justify-between px-4 py-3 transition-colors
                  ${hasItems
-                   ? "bg-blue-600 hover:bg-blue-500 active:bg-blue-700 text-white"
+                   ? "bg-primary hover:bg-primary/90 active:bg-primary/80 text-primary-foreground"
                    : "bg-muted text-muted-foreground/80 cursor-not-allowed"
                  }`}
     >
@@ -256,12 +256,12 @@ const EditorRow = memo(function EditorRow({
         disabled={disabled}
         className={`flex-1 h-9 rounded-lg text-sm font-medium transition-all disabled:text-foreground/30 ${
           active
-            ? "bg-amber-500/20 text-amber-400 ring-1 ring-amber-500/40"
+            ? "bg-primary/15 text-primary ring-1 ring-primary/50"
             : "bg-background text-foreground hover:bg-muted"
         }`}
       >
         <div className="text-[9px] text-muted-foreground leading-none mb-0.5">{label}</div>
-        {currentItem ? getValue() : "—"}
+        <span className="text-foreground font-semibold">{currentItem ? getValue() : "—"}</span>
       </button>
     );
   };
@@ -306,7 +306,7 @@ const EditorRow = memo(function EditorRow({
           <button
             onClick={onTogglePad}
             title={padOpen ? __("Hide keypad") : __("Show keypad")}
-            className={`${controlBtn} ${padOpen ? "text-amber-400 border-amber-500/50 bg-amber-500/10" : "text-muted-foreground"}`}
+            className={`${controlBtn} ${padOpen ? "text-primary border-primary/50 bg-primary/10" : "text-muted-foreground"}`}
           >
             <Calculator size={14} />
           </button>

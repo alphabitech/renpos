@@ -305,7 +305,7 @@ export default function ReservationForm({ open, onClose, onSuccess, booking = nu
             <Field label={__("Notes")} icon={MessageSquare}>
               <textarea rows={2} value={form.notes} onChange={(e) => update("notes", e.target.value)}
                 placeholder={__("Allergies, occasion, seating requests...")}
-                className="w-full px-3 py-2 rounded-lg border border-zinc-700/50 bg-transparent focus:outline-none focus:border-amber-500/50 resize-none" />
+                className="w-full px-3 py-2 rounded-lg border border-border bg-transparent focus:outline-none focus:border-amber-500/50 resize-none" />
             </Field>
           </div>
         )}

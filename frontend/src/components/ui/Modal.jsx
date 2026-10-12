@@ -77,7 +77,7 @@ function Modal({
         tabIndex={-1}
         className={`
           ${sizeClasses} ${roundedClass}
-          bg-[var(--card-bg,#1a1a2e)] flex flex-col overflow-hidden
+          bg-card flex flex-col overflow-hidden
           outline-none shadow-2xl shadow-black/40
           ${className}
         `}
@@ -85,7 +85,7 @@ function Modal({
         {/* Header */}
         {(title || showClose || headerActions) && (
           <div className={
-            `flex items-center justify-between ${compactHeader ? 'p-1' : 'py-3 px-3'} border-b border-white/10 shrink-0`
+            `flex items-center justify-between ${compactHeader ? 'p-1' : 'py-3 px-3'} border-b border-border shrink-0`
           }>
           <div className="flex flex-row items-center gap-2 min-w-0 flex-1">
             {hasReturn ? (
@@ -102,7 +102,7 @@ function Modal({
             {headerActions}
             {showClose && (
               <button
-                className="p-1.5 rounded-lg text-[var(--text-muted,#888)] hover:text-white hover:bg-white/10 transition-all"
+                className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-accent transition-all"
                 onClick={onClose}
                 aria-label="Close"
               >
@@ -120,7 +120,7 @@ function Modal({
 
         {/* Footer */}
         {footer && (
-          <div className="flex items-center justify-end gap-2 px-5 py-3 border-t border-white/10 shrink-0">
+          <div className="flex items-center justify-end gap-2 px-5 py-3 border-t border-border shrink-0">
             {footer}
           </div>
         )}

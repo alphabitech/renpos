@@ -5,7 +5,7 @@ import { getUrlParam, setUrlParams } from '@/utils/urlState';
 import {OrderManager} from "@c/order/OrderManager.jsx"
 import { ActionButton } from '@c/ui/ActionButton.jsx'
 
-import { Settings, Trash2, Square, Circle, User, Users, Utensils, Clock } from 'lucide-react'
+import { Settings, Trash2, Square, Circle, Users, Utensils, Clock, Receipt } from 'lucide-react'
 import { can } from '@/router/permissions';
 
 
@@ -62,49 +62,46 @@ export function Table({ table, onSelect, variant = "plan" }) {
       doctype="Ren Table"
       defaultColor="#22c55e"
       onSelect={handleSelect}
+      appearance={(data, color) => tableLook(tableState(data), color)}
       renderOverlay={(data) => {
-        if (data.reservation && !data.orders_count) {
-          // held for an upcoming reservation
-          return (
-            <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-              <div className="rounded-md bg-amber-500/85 text-black px-1.5 py-0.5 text-[11px] font-bold leading-tight text-center max-w-[90%]">
-                <div className="flex items-center justify-center gap-1"><Clock size={11} />{data.reservation.time}</div>
-                <div className="truncate font-semibold">{data.reservation.guest} · {data.reservation.party_size}</div>
-              </div>
-            </div>
-          )
-        }
-        const hasCustomer = data.customer || data.status === 'Reserved'
-        if (!hasCustomer) return null
+        if (tableState(data) !== "reserved") return null
+        // held for an upcoming reservation: when and for whom
         return (
-          <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <div className="rounded-full bg-red-600/40 flex items-center justify-center opacity-80" style={{ width: '65%', height: '65%' }}>
-              <User className="text-gray-900/70 w-1/2 h-1/2" />
+          <div className="absolute inset-x-0 top-1 flex justify-center pointer-events-none z-20">
+            <div className="rounded-md text-white px-1.5 py-0.5 font-bold leading-tight text-center max-w-[92%]"
+              style={{ fontSize: 11, backgroundColor: STATE_STYLE.reserved.dot }}>
+              <div className="flex items-center justify-center gap-1"><Clock size={11} />{data.reservation.time}</div>
+              <div className="truncate font-semibold">{data.reservation.guest} · {data.reservation.party_size}</div>
             </div>
           </div>
         )
       }}
-      renderBadges={(data, editing) => (
+      renderBadges={(data, editing) => {
+        const state = tableState(data)
+        return (
         <>
           {data.no_of_seats && (
-            <div className="absolute bottom-1 left-1/2 -translate-x-1/2 bg-zinc-800/60 text-white text-sm flex items-center gap-1 h-[24px] px-2 rounded-md shadow-md z-20 opacity-60">
-              <Users size={14} />
+            <div className="absolute bottom-1 left-1/2 -translate-x-1/2 bg-black/35 text-white flex items-center gap-1 h-[22px] px-2 rounded-md z-20 opacity-80"
+              style={{ fontSize: 12.5 }}>
+              <Users size={13} />
               {data.no_of_seats}
             </div>
           )}
-          {!editing && data.orders_count > 0 && (
-            <div className="absolute top-0.5 left-1/2 -translate-x-1/2 bg-zinc-800/80 text-white text-md flex items-center gap-1 h-[24px] px-2 rounded-md shadow-md z-20">
-              <Utensils size={13} />
-              <span>{data.orders_count}</span>
+          {!editing && (state === "seated" || state === "bill") && (
+            <div className={`absolute top-1 left-1/2 -translate-x-1/2 flex items-center gap-1 h-[22px] px-2 rounded-full font-bold z-20 shadow-md whitespace-nowrap ${
+              state === "bill" ? "text-white" : "text-black"}`}
+              style={{ fontSize: 12, backgroundColor: STATE_STYLE[state].dot }}
+              title={state === "bill" ? __("The bill was printed: waiting to pay") : __("Open orders")}>
+              {state === "bill" ? <><Receipt size={13} />{__("Bill")}</> : <><Utensils size={12} />{data.orders_count}</>}
             </div>
           )}
         </>
-      )}
+      )}}
       actions={({ toggleShape, data }) => (
         <>
         {can("table.write") ?
           <ActionButton
-            variant="primary"
+            variant="secondary"
             icon={Settings}
             onClick={handleTableEdit}
             className="rounded-none"
@@ -112,7 +109,7 @@ export function Table({ table, onSelect, variant = "plan" }) {
         
         {can("table.delete") ?
           <ActionButton
-            variant="primary"
+            variant="secondary"
             icon={Trash2}
             confirm
             onClick={handleTableDelete}
@@ -120,7 +117,7 @@ export function Table({ table, onSelect, variant = "plan" }) {
           /> : <></>}
           {can("table.write") ?
           <ActionButton
-            variant="primary"
+            variant="secondary"
             icon={data.shape === 'Round' ? Square : Circle}
             onClick={(e) => { e.stopPropagation(); toggleShape() }}
             className="rounded-none"
@@ -132,17 +129,39 @@ export function Table({ table, onSelect, variant = "plan" }) {
   )
 }
 
+// a table's state; its own (configurable) color stays the base, the state is drawn on top of it
 export function tableState(t) {
-  if (t.orders_count > 0) return t.current_user === frappe.session.user ? "mine" : "occupied"
+  if (t.orders_count > 0) return t.bill_requested ? "bill" : "seated"
   if (t.reservation) return "reserved"
   return "free"
 }
 
-const STATE_STYLE = {
+export const STATE_STYLE = {
   free:     { label: "Free",     dot: "#22c55e" },
-  mine:     { label: "Yours",    dot: "#3b82f6" },
-  occupied: { label: "Occupied", dot: "#ef4444" },
-  reserved: { label: "Reserved", dot: "#f59e0b" },
+  seated:   { label: "Seated",   dot: "#f59e0b" },
+  reserved: { label: "Reserved", dot: "#0ea5e9" },
+  bill:     { label: "Bill",     dot: "#f43f5e" },
+}
+
+const ring = (c) => `0 0 0 3px var(--background), 0 0 0 5.5px ${c}`
+
+/** How a table looks on the plan: free and reserved ones are outlined in their color, busy ones filled. */
+export function tableLook(state, color) {
+  const outlined = {
+    backgroundColor: `color-mix(in srgb, ${color} 16%, transparent)`,
+    border: `2px solid color-mix(in srgb, ${color} 80%, transparent)`,
+  }
+  const label = { color: `color-mix(in srgb, ${color} 45%, var(--foreground))`, opacity: 0.9 }
+  switch (state) {
+    case "free": return { style: outlined, labelStyle: label }
+    case "reserved": return {
+      style: { ...outlined, outline: `2px dashed ${STATE_STYLE.reserved.dot}`, outlineOffset: 4 },
+      labelStyle: { ...label, opacity: 0.35 },
+    }
+    // waiting to pay: the ring plus a slow pulse around it (ren-attn, index.css)
+    case "bill": return { style: { boxShadow: ring(STATE_STYLE.bill.dot) }, className: "ren-attn" }
+    default: return { style: { boxShadow: ring(STATE_STYLE.seated.dot) } }
+  }
 }
 
 function TableCard({ table: t, onOpen }) {
@@ -154,7 +173,7 @@ function TableCard({ table: t, onOpen }) {
       className="relative flex flex-col justify-between gap-2 min-h-[104px] rounded-xl border border-border bg-card p-3 text-left
         hover:bg-accent/60 active:scale-[0.98] transition select-none overflow-hidden"
     >
-      <span className="absolute left-0 top-0 bottom-0 w-1.5" style={{ backgroundColor: t.color || st.dot }} />
+      <span className="absolute left-0 top-0 bottom-0 w-1.5" style={{ backgroundColor: t.color || "#22c55e" }} />
       <div className="flex items-start justify-between gap-2 pl-1">
         <span className="text-2xl font-semibold leading-none truncate">{t.description}</span>
         <span className="shrink-0 flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold"
@@ -165,7 +184,7 @@ function TableCard({ table: t, onOpen }) {
       </div>
       <div className="pl-1 flex flex-col gap-1 text-xs text-muted-foreground">
         {state === "reserved" && t.reservation && (
-          <span className="flex items-center gap-1 text-amber-400 font-medium truncate">
+          <span className="flex items-center gap-1 text-sky-400 font-medium truncate">
             <Clock size={12} /> {t.reservation.time} · {t.reservation.guest} · {t.reservation.party_size}
           </span>
         )}

@@ -42,6 +42,7 @@ export function EditRoomButton({ onClick }) {
     <ActionButton
       icon={Pencil}
       label="Edit"
+      variant="secondary"
       onClick={onClick}
     />
   )
@@ -57,6 +58,7 @@ export function DeleteRoomButton({ onClick }) {
     <ActionButton
       icon={Trash2}
       label="Delete"
+      variant="secondary"
       confirmLabel="Confirm"
       confirm
       confirmVariant="destructive"
@@ -71,6 +73,7 @@ export function MenuButton({ onClick }) {
       <ActionButton
         icon={Menu}
         label="Menu"
+        variant="secondary"
         onClick={onClick}
       />
     )
@@ -83,6 +86,8 @@ export function BookingButton({onClick}){
     <ActionButton
       icon={CalendarDays}
       label=""
+      variant="secondary"
+      className="h-10 w-10"
       onClick={onClick}
     />
   )

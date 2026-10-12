@@ -7,7 +7,7 @@ export const OrderItems = memo(function OrderItemsList({
 }) {
   if (itemsList.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center h-full text-zinc-600">
+      <div className="flex flex-col items-center justify-center h-full text-muted-foreground/70">
         {hasOrder ? (
           <>
             <ChefHat size={32} className="mb-2 opacity-30" />

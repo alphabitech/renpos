@@ -419,7 +419,7 @@ function Order({ table, tableName, posProfile, open, onClose, title }) {
   return (
     <Modal size="full" compactHeader={true} hasReturn={false} showClose={!isMobile} title={isMobile ? null : (
       <div className="flex flex-row">
-        <div className="group !bg-primary/40 relative flex items-center gap-1.5 px-3 py-1.5 text-lg font-medium transition-all min-w-0  shrink-0 bg-transparent text-foreground hover:bg-muted/50">
+        <div className="flex items-center px-3 py-1.5 text-lg font-semibold min-w-0 shrink-0 text-foreground">
           <span>{title}</span>
         </div>
         <MenuChip />

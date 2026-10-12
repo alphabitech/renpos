@@ -33,8 +33,8 @@ class RenOrder(Document):
             self.show_in_pos = 0
             self.ordered_time = frappe.utils.now_datetime()
 
-        self.set_default_customer()
         self.set_restaurant()
+        self.set_default_customer()
 
     def set_restaurant(self):
         """The restaurant the order belongs to (its table's): lists and access go by it."""
@@ -82,11 +82,13 @@ class RenOrder(Document):
         if self.customer:
             return
 
+        # the table's regular guest, else the restaurant's walk-in customer, else the POS Profile's
         if self._table and self._table.customer:
             self.customer = self._table.customer
-        else:
-            self.customer = frappe.db.get_value(
-                'POS Profile', self.pos_profile, 'customer')
+            return
+        restaurant = self.get("restaurant") or frappe.db.get_value("POS Profile", self.pos_profile, "ren_restaurant")
+        self.customer = (restaurant and frappe.db.get_value("Ren Restaurant", restaurant, "default_customer")) \
+            or frappe.db.get_value("POS Profile", self.pos_profile, "customer")
 
     @property
     def short_name(self):

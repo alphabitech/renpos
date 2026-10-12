@@ -107,10 +107,10 @@ export function Station({ station, summary, offset = 0, now = 0, compact = false
         {editing && (
           <div className="self-center flex items-center" onClick={(e) => e.stopPropagation()}>
             {can('station.write') && (
-              <ActionButton variant="primary" icon={Settings} onClick={handleStationEdit} className="rounded-none" />
+              <ActionButton variant="secondary" icon={Settings} onClick={handleStationEdit} className="rounded-none" />
             )}
             {can('station.delete') && (
-              <ActionButton variant="primary" icon={Trash2} confirm onClick={handleStationDelete} className="rounded-none" />
+              <ActionButton variant="secondary" icon={Trash2} confirm onClick={handleStationDelete} className="rounded-none" />
             )}
           </div>
         )}

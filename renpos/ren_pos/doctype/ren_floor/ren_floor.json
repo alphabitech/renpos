@@ -17,7 +17,7 @@
   {
    "fieldname": "description",
    "fieldtype": "Small Text",
-   "label": "Desciption"
+   "label": "Description"
   },
   {
    "fieldname": "column_break_lvcw",
@@ -52,7 +52,7 @@
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-03-05 05:10:38.788208",
+ "modified": "2026-10-08 21:00:00.000000",
  "modified_by": "Administrator",
  "module": "Ren POS",
  "name": "Ren Floor",

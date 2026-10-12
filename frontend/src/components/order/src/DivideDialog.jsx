@@ -61,7 +61,7 @@ export function DivideDialog({ open, onClose, items = [], onConfirm }) {
           <button
             onClick={confirm}
             disabled={!count || busy}
-            className={`px-5 py-2 rounded-lg font-semibold flex items-center gap-2 ${count && !busy ? "bg-blue-600 hover:bg-blue-500 text-white" : "bg-muted text-muted-foreground"}`}
+            className={`px-5 py-2 rounded-lg font-semibold flex items-center gap-2 ${count && !busy ? "bg-primary hover:bg-primary/90 text-primary-foreground" : "bg-muted text-muted-foreground"}`}
           >
             {busy && <Loader2 size={16} className="animate-spin" />}
             {__("Move to new order")}
@@ -76,7 +76,7 @@ export function DivideDialog({ open, onClose, items = [], onConfirm }) {
         {rows.map((item) => {
           const q = moving[item.identifier] || 0;
           return (
-            <li key={item.identifier} className={`flex items-center gap-3 px-3 py-2 rounded-xl border ${q ? "border-blue-500/50 bg-blue-600/10" : "border-border"}`}>
+            <li key={item.identifier} className={`flex items-center gap-3 px-3 py-2 rounded-xl border ${q ? "border-primary/50 bg-primary/10" : "border-border"}`}>
               <button onClick={() => moveAll(item)} className="flex-1 min-w-0 text-left">
                 <span className="block truncate font-medium">{item.item_name}</span>
                 <span className="text-xs text-muted-foreground tabular-nums">

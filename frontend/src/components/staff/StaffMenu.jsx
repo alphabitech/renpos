@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from "react";
-import { UserCircle2, Clock, KeyRound, LogOut, MonitorSmartphone, Loader2, ShieldCheck, Store, Check } from "lucide-react";
+import { UserCircle2, Clock, KeyRound, LogOut, MonitorSmartphone, Loader2, ShieldCheck, Store, Check, CircleHelp } from "lucide-react";
 import { MyAccess } from "./MyAccess.jsx";
 import { useIsMobile } from "@c/order/hooks/useIsMobile";
 
@@ -106,21 +106,21 @@ export function StaffMenu({ access, posProfile, restaurant }) {
   return (
     <div className="relative" ref={ref}>
       <button onClick={() => setOpen((v) => !v)} title={restaurant ? `${__("Staff")} · ${restaurant}` : __("Staff")}
-        className={`h-full ${isMobile ? "w-12 justify-center" : "max-w-56 px-3 gap-2"} flex items-center border-l border-border text-muted-foreground hover:text-foreground hover:bg-primary/20 relative`}>
-        <span className="relative shrink-0">
-          <UserCircle2 size={19} />
+        className={`h-10 ${isMobile ? "w-10 justify-center" : "max-w-60 pl-1.5 pr-3.5 gap-2"} rounded-lg bg-secondary text-muted-foreground hover:text-foreground hover:bg-accent flex items-center relative`}>
+        <span className="relative shrink-0 w-7 h-7 rounded-full bg-background text-foreground flex items-center justify-center">
+          <UserCircle2 size={17} />
           {shift?.clocked_in && <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-500" />}
         </span>
         {!isMobile && restaurant && (
           <span className="flex flex-col items-start min-w-0 leading-tight text-left">
-            <span className="text-[11px] truncate max-w-44">{access?.manager ? __("Manager") : (access?.name || __("Staff"))}</span>
-            <span className="text-xs font-semibold text-foreground truncate max-w-44">{restaurant}</span>
+            <span className="truncate max-w-44" style={{ fontSize: 11 }}>{access?.manager ? __("Manager") : (access?.name || __("Staff"))}</span>
+            <span className="font-semibold text-foreground truncate max-w-44" style={{ fontSize: 12.5 }}>{restaurant}</span>
           </span>
         )}
       </button>
       {accessOpen && <MyAccess open onClose={() => setAccessOpen(false)} />}
       {open && (
-        <div className="absolute right-0 top-full mt-1 z-50 w-64 rounded-lg bg-popover border border-border shadow-xl py-1">
+        <div className="absolute right-0 top-full mt-2 z-50 w-64 rounded-lg bg-popover border border-border shadow-xl py-1">
           <div className="px-3 py-2 border-b border-border">
             <p className="text-sm font-semibold truncate">{frappe.session.user_fullname || frappe.session.user}</p>
             <p className="text-xs text-muted-foreground">
@@ -145,6 +145,7 @@ export function StaffMenu({ access, posProfile, restaurant }) {
           {item(KeyRound, access?.has_pin ? __("Change my PIN") : __("Set my PIN"), setPin)}
           {item(LogOut, __("Switch user"), switchUser)}
           {!!access?.manager && item(MonitorSmartphone, __("Register this terminal"), registerTerminal)}
+          {item(CircleHelp, __("Help"), () => window.open("/desk/ren-help", "_blank"))}
         </div>
       )}
     </div>

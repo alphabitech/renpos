@@ -139,6 +139,20 @@ def after_install():
     set_custom_fields()
     set_custom_scripts()
     set_default_data()
+    set_app_logo()
+
+
+LOGO = "/assets/renpos/images/renpos-logo.svg"
+
+
+def set_app_logo():
+    """The Ren POS logo on the Desk: the app icons and the sidebar header of the
+    Restaurant workspace (Frappe draws a gray letter when an icon has no logo)."""
+    if not frappe.db.exists("DocType", "Desktop Icon"):
+        return
+    for name in frappe.get_all("Desktop Icon", filters={"app": "renpos"}, pluck="name"):
+        if not frappe.db.get_value("Desktop Icon", name, "logo_url"):
+            frappe.db.set_value("Desktop Icon", name, "logo_url", LOGO, update_modified=False)
 
 
 def clear_custom_fields():

@@ -31,6 +31,7 @@
   "ends_at",
   "section_table",
   "table",
+  "table_description",
   "extra_tables",
   "column_break_table",
   "room",
@@ -200,9 +201,16 @@
   {
    "fieldname": "table",
    "fieldtype": "Link",
-   "in_list_view": 1,
    "label": "Table",
    "options": "Ren Table"
+  },
+  {
+   "fetch_from": "table.description",
+   "fieldname": "table_description",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Table Name",
+   "read_only": 1
   },
   {
    "fieldname": "column_break_table",
@@ -377,7 +385,7 @@
    "link_fieldname": "name"
   }
  ],
- "modified": "2026-10-01 22:00:00.000000",
+ "modified": "2026-10-12 06:37:07.769327",
  "modified_by": "Administrator",
  "module": "Ren POS",
  "name": "Ren Booking",

@@ -599,3 +599,10 @@ def install_default_roles():
         insert_default_role(name)
     if not frappe.db.get_single_value("Ren Settings", "default_restaurant_role"):
         frappe.db.set_single_value("Ren Settings", "default_restaurant_role", "Server")
+
+
+def check_app_permission():
+    """The app switcher shows Ren POS to restaurant staff and managers."""
+    if frappe.session.user == "Administrator":
+        return True
+    return bool(set(frappe.get_roles()) & {"Restaurant User", "Restaurant Manager", "System Manager"})
